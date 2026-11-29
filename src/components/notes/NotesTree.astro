@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+type Folder = { folders: Map<string, Folder>; notes: CollectionEntry<'notes'>[]; active?: boolean }
+
+interface Props {
+  folder: Folder
+  group: string
+}
+
+const { folder, group } = Astro.props
+const currentPath = Astro.url.pathname.replace(/\/$/, '')
+const preferredOrder = ['setup', 'integrations', 'advanced']
+const rank = (name: string) => {
+  const index = preferredOrder.indexOf(name)
+  return index === -1 ? preferredOrder.length : index
+}
+const folders = [...folder.folders].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
+---
+
+<ul class='mt-2 space-y-1'>
+  {folders.map(([name, child]) => (
+    <li class='pt-2'>
+      <details name={group} open={child.active}>
+        <summary class='cursor-pointer rounded-lg px-2 py-1 text-sm font-medium text-foreground hover:bg-muted'>
+          {name.replace(/[-_]+/g, ' ').replace(/^./u, (letter) => letter.toUpperCase())}
+        </summary>
+        <div class='ms-2 border-s ps-3'>
+          <Astro.self folder={child} group={`${group}/${name}`} />
+        </div>
+      </details>
+    </li>
+  ))}
+  {folder.notes.map((note) => {
+    const href = `/notes/${note.id}`
+    const active = currentPath === href
+    return (
+      <li>
+        <a
+          href={href}
+          aria-current={active ? 'page' : undefined}
+          class:list={['block break-words rounded-lg px-2 py-1 text-sm hover:text-primary', active ? 'bg-muted font-medium text-primary' : 'text-muted-foreground']}
+        >
+          {note.data.title}
+        </a>
+      </li>
+    )
+  })}
+</ul>

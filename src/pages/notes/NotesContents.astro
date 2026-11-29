@@ -1,0 +1,45 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content'
+import { cn } from 'astro-pure/utils'
+
+import NotesTree from '@/components/notes/NotesTree.astro'
+
+export const prerender = true
+export const partial = true
+
+type Note = CollectionEntry<'notes'>
+type Folder = { folders: Map<string, Folder>; notes: Note[]; active?: boolean }
+
+interface Props {
+  title?: boolean
+  class?: string
+}
+
+const { title = true, class: className, ...props } = Astro.props
+const root: Folder = { folders: new Map(), notes: [] }
+const currentPath = Astro.url.pathname.replace(/\/$/, '')
+const group = `notes-${crypto.randomUUID()}`
+const entries = await getCollection('notes', ({ data }) => import.meta.env.DEV || !data.draft)
+entries.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
+
+for (const note of entries) {
+  const source = note.filePath?.replaceAll('\\', '/').split('src/content/notes/').at(-1)
+  const folders = (source ?? note.id).split('/').slice(0, -1)
+  let folder = root
+  for (const name of folders) {
+    let child = folder.folders.get(name)
+    if (!child) {
+      child = { folders: new Map(), notes: [] }
+      folder.folders.set(name, child)
+    }
+    if (currentPath === `/notes/${note.id}`) child.active = true
+    folder = child
+  }
+  folder.notes.push(note)
+}
+---
+
+<nav class={cn('not-prose', className)} aria-label='Notes directory' {...props}>
+  {title && <h2 class='font-medium text-foreground'>Notes</h2>}
+  {entries.length ? <NotesTree folder={root} {group} /> : <p class='mt-2 text-muted-foreground'>No notes yet.</p>}
+</nav>

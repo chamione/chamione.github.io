@@ -15,11 +15,11 @@ export const prerender = true
 export const getStaticPaths = (async ({ paginate }) => {
   const [blog, allNotes, blogDrafts] = await Promise.all([
     getBlogCollection(),
-    getCollection('docs'),
+    getCollection('notes'),
     getCollection('blog', ({ data }) => data.draft)
   ])
   const notes = allNotes.filter(({ data }) => !data.draft && !!data.publishDate)
-  const collections = sortMDByDate<'blog' | 'docs'>([...blog, ...notes])
+  const collections = sortMDByDate<'blog' | 'notes'>([...blog, ...notes])
   const uniqueTags = getUniqueTagsWithCount(blog).map(([tag]) => tag)
   const collectionsCount = collections.length
   const activity = [...blog.filter(({ data }) => !data.draft), ...blogDrafts, ...allNotes]
@@ -37,7 +37,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths
 
 interface Props {
-  page: Page<CollectionEntry<'blog'> | CollectionEntry<'docs'>>
+  page: Page<CollectionEntry<'blog'> | CollectionEntry<'notes'>>
   uniqueTags: string[]
   collectionsCount: number
   activity: { date: string; type: 'draft' | 'publish' | 'update' }[]
@@ -93,7 +93,7 @@ const paginationProps = {
               {page.data.map((post) =>
                 post.collection === 'blog' ? <PostPreview {post} detailed /> : (
                   <li>
-                    <a class='block rounded-2xl border bg-background px-5 py-4 hover:bg-muted hover:text-primary' href={`/docs/${post.id}`}>
+                    <a class='block rounded-2xl border bg-background px-5 py-4 hover:bg-muted hover:text-primary' href={`/notes/${post.id}`}>
                       <div class='mb-1 text-xs text-muted-foreground'>
                         Note · <time datetime={post.data.publishDate?.toISOString()}>{post.data.publishDate?.toISOString().slice(0, 10)}</time>
                       </div>

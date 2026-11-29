@@ -1,10 +1,15 @@
 ---
 import PublicationHeatmap from '@/components/blog/PublicationHeatmap.astro'
 import kaggleDays from '../../content/kaggle-activity.json'
+import deepMlDays from '../../content/deep-ml-activity.json'
+import huggingFaceSnapshot from '../../content/huggingface-activity.json'
 
 const username = 'chamione'
 const leetCodeProfile = `https://leetcode.cn/u/${username}/`
 const kaggleProfile = `https://www.kaggle.com/${username}`
+const huggingFaceProfile = `https://huggingface.co/${username}`
+const deepMlUserId = 'c8LkLm3llCepJ5TQLiipme5Mr0v2'
+const deepMlProfile = `https://www.deep-ml.com/profile/${deepMlUserId}`
 
 async function loadLeetCodeCalendar() {
   try {
@@ -47,7 +52,65 @@ async function loadLeetCodeCalendar() {
   }
 }
 
-const leetCode = await loadLeetCodeCalendar()
+async function loadHuggingFaceActivity() {
+  try {
+    const signal = AbortSignal.timeout(3000)
+    const repositories = await Promise.all(['models', 'datasets', 'spaces'].map(async (kind) => {
+      let url: URL | null = new URL(`https://huggingface.co/api/${kind}`)
+      url.searchParams.set('author', username)
+      url.searchParams.append('expand[]', 'createdAt')
+      const entries: { createdAt?: string }[] = []
+      while (url) {
+        const response = await fetch(url, { signal })
+        if (!response.ok) throw new Error('Hugging Face activity unavailable')
+        const page = await response.json()
+        if (!Array.isArray(page)) throw new Error('Invalid Hugging Face repository list')
+        entries.push(...page)
+        const next = response.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1]
+        const nextUrl: URL | null = next ? new URL(next, url) : null
+        url = nextUrl?.origin === 'https://huggingface.co' ? nextUrl : null
+      }
+      return entries
+    }))
+    return repositories.flat().flatMap(({ createdAt }) =>
+      createdAt && Number.isFinite(Date.parse(createdAt))
+        ? [{ date: createdAt, type: 'Hugging Face' }]
+        : []
+    )
+  } catch {
+    return null
+  }
+}
+
+async function loadDeepMlActivity() {
+  try {
+    const response = await fetch(`https://api.deep-ml.com/user/${deepMlUserId}/analytics`, {
+      signal: AbortSignal.timeout(3000)
+    })
+    if (!response.ok) return null
+    const result = await response.json()
+    const data = result?.data ?? result
+    const days = data?.dailySolves
+    if (!days || typeof days !== 'object' || Array.isArray(days)) return null
+    const total = data.totalProblemsSolved
+    return {
+      days: days as Record<string, number>,
+      total: typeof total === 'number' && Number.isSafeInteger(total) && total >= 0 ? total : null
+    }
+  } catch {
+    return null
+  }
+}
+
+const [leetCode, liveHuggingFace, liveDeepMl] = await Promise.all([
+  loadLeetCodeCalendar(),
+  loadHuggingFaceActivity(),
+  loadDeepMlActivity()
+])
+const huggingFace = liveHuggingFace ?? (huggingFaceSnapshot.dates as string[]).map((date) => ({
+  date,
+  type: 'Hugging Face'
+}))
 const submissions = leetCode?.submissions ?? []
 const submissionActivity = submissions.map((activity) => ({ ...activity, type: 'submission' }))
 const completionDetails = (date: string) => {
@@ -55,23 +118,39 @@ const completionDetails = (date: string) => {
   if (!oldest || date < oldest) return '— complete'
   return `${date === oldest ? '≥ ' : ''}${leetCode?.completed.get(date)?.size ?? 0} complete`
 }
-const kaggle = Object.entries(kaggleDays as Record<string, number>).flatMap(([date, count]) =>
-  /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
-    new Date(date).toISOString().slice(0, 10) === date && Number.isSafeInteger(count) && count >= 0
-    ? [{ date, type: 'Kaggle', count }]
-    : []
-)
-const categories = [...(leetCode ? ['LeetCode'] : []), ...(kaggle.length ? ['Kaggle'] : [])]
+function recordedActivity(days: Record<string, number>, type: string) {
+  return Object.entries(days).flatMap(([date, count]) =>
+    /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
+      new Date(date).toISOString().slice(0, 10) === date && Number.isSafeInteger(count) && count >= 0
+      ? [{ date, type, count }]
+      : []
+  )
+}
+const kaggle = recordedActivity(kaggleDays, 'Kaggle')
+const deepMl = recordedActivity(liveDeepMl?.days ?? deepMlDays, 'Deep-ML')
+const categories = [
+  'Hugging Face',
+  ...(leetCode ? ['LeetCode'] : []),
+  ...(kaggle.length ? ['Kaggle'] : []),
+  ...(liveDeepMl || deepMl.length ? ['Deep-ML'] : [])
+]
 ---
 
-<section class='not-prose' aria-labelledby='effect'>
+<section class='not-prose' aria-labelledby='effect' data-heatmap-group>
     <h2 id='effect' class='mb-4 text-xl font-medium'>Effect</h2>
-    {categories.length < 2 && (
+    {categories.length < 4 && (
       <p class='mb-3 text-sm text-muted-foreground'>
         {categories.length ? `Available data: ${categories.join(', ')}.` : 'No activity data available yet.'}
       </p>
     )}
-    <PublicationHeatmap id='total-activity' title='Total activity' activity={[...submissions, ...kaggle]} {categories} latestFirst />
+    <PublicationHeatmap id='total-activity' title='Total activity' activity={[...huggingFace, ...submissions, ...kaggle, ...deepMl]} {categories} latestFirst showRangeControls />
+
+    <p class='mb-2 text-sm text-muted-foreground'>
+      <a class='underline' href={huggingFaceProfile}>Hugging Face profile</a>
+      {' · Public models, datasets, and Spaces by creation date'}
+      {!liveHuggingFace && ` · Snapshot ${huggingFaceSnapshot.checkedAt.slice(0, 10)} UTC`}
+    </p>
+    <PublicationHeatmap id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst />
 
     <p class='mb-2 text-sm text-muted-foreground'>
       <a class='underline' href={leetCodeProfile}>LeetCode profile</a>
@@ -84,4 +163,13 @@ const categories = [...(leetCode ? ['LeetCode'] : []), ...(kaggle.length ? ['Kag
       {' · '}{kaggle.length ? 'Recorded activities' : 'No recorded activities yet'}
     </p>
     <PublicationHeatmap id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggle.length ? ['Kaggle'] : []} latestFirst />
+
+    <section class='mb-8' aria-label='Deep-ML activity'>
+      <p class='mb-2 text-sm text-muted-foreground'>
+        <a class='underline' href={deepMlProfile}>Deep-ML profile</a>
+        {liveDeepMl?.total != null && ` · ${liveDeepMl.total} solved overall`}
+        {' · '}{liveDeepMl ? 'Public daily solves' : 'Saved daily solves'}
+      </p>
+      <PublicationHeatmap id='deep-ml-activity' title='Deep-ML' activity={deepMl} categories={['Deep-ML']} latestFirst />
+    </section>
 </section>
