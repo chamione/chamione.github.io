@@ -16,7 +16,7 @@ intro: |-
 
 
 # 爱好。每项占一行，复制一行可添加新条目。
-hobbiesTitle: Hobbies
+hobbiesTitle: 0x0 Hobbies
 hobbies:
   - 'Coding：VSCode 唯一的神！'
   - 'Games：明日方舟 > GTA series > 荒野大镖客2'
@@ -28,7 +28,7 @@ motto: 求知若愚，虚怀若谷。
 spoiler: 山止川行，风禾尽起！
 
 # 工具卡片。每组以 title 命名，icon 对应 src/assets/tools 下的 SVG 文件。
-toolsTitle: Tools
+toolsTitle: 0x1 Tools
 toolsIntro: '下面是我正在使用的工具：'
 toolGroups:
   - title: 'Design'
@@ -115,7 +115,7 @@ toolGroups:
         icon: 'ubuntu.svg'
 
 # 社交网络。link 是个人主页；不用显示实时统计时可删除 api。
-socialTitle: Social Networks
+socialTitle: 0x2 Social Networks
 socialIntro: Lorem ipsum dolor sit amet, vidit suscipit at mei. Quem denique mea id. Usu ei regione indoctum dissentiunt, cu meliore fuisset mei, vel quod voluptua ne.
 socialLinks:
   - platform: GitHub
@@ -129,12 +129,12 @@ socialLinks:
     text: followers
 
 # 折叠栏。gossipTitle 是折叠按钮标题，gossip 是展开后显示的正文。
-gossipsTitle: Gossips
+gossipsTitle: 0x3 Gossips
 gossipTitle: Lorem ipsum
 gossip: Lorem ipsum dolor sit amet, vidit suscipit at mei. Quem denique mea id. Usu ei regione indoctum dissentiunt, cu meliore fuisset mei, vel quod voluptua ne. Ex dicat impedit mel, at eum oratio possit voluptatum.
 
 # 关于本站。先显示历史时间线，再显示服务列表。
-blogTitle: About Blog
+blogTitle: 0x4 About Blog
 historyIntro: 'Website history:'
 history:
   - date: '2026-11-29'
