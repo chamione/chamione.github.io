@@ -1,32 +1,49 @@
 ---
 import type { GetStaticPaths, Page } from 'astro'
 import type { CollectionEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
 
 import { Paginator, PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, getUniqueTagsWithCount, sortMDByDate } from 'astro-pure/server'
 import { Button, Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import PublicationHeatmap from '@/components/blog/PublicationHeatmap.astro'
 import config from '@/site-config'
 
 export const prerender = true
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const collections = sortMDByDate(await getBlogCollection())
-  const uniqueTags = getUniqueTagsWithCount(collections).map(([tag]) => tag)
+  const [blog, allNotes, blogDrafts] = await Promise.all([
+    getBlogCollection(),
+    getCollection('docs'),
+    getCollection('blog', ({ data }) => data.draft)
+  ])
+  const notes = allNotes.filter(({ data }) => !data.draft && !!data.publishDate)
+  const collections = sortMDByDate<'blog' | 'docs'>([...blog, ...notes])
+  const uniqueTags = getUniqueTagsWithCount(blog).map(([tag]) => tag)
   const collectionsCount = collections.length
+  const activity = [...blog.filter(({ data }) => !data.draft), ...blogDrafts, ...allNotes]
+    .flatMap(({ data }) => [
+      ...(data.publishDate ? [{
+        date: data.publishDate.toISOString(),
+        type: data.draft ? 'draft' as const : 'publish' as const
+      }] : []),
+      ...(data.updatedDate ? [{ date: data.updatedDate.toISOString(), type: 'update' as const }] : [])
+    ])
   return paginate(collections, {
     pageSize: config.content.blogPageSize,
-    props: { uniqueTags, collectionsCount }
+    props: { uniqueTags, collectionsCount, activity }
   })
 }) satisfies GetStaticPaths
 
 interface Props {
-  page: Page<CollectionEntry<'blog'>>
+  page: Page<CollectionEntry<'blog'> | CollectionEntry<'docs'>>
   uniqueTags: string[]
   collectionsCount: number
+  activity: { date: string; type: 'draft' | 'publish' | 'update' }[]
 }
 
-const { page, uniqueTags, collectionsCount } = Astro.props
+const { page, uniqueTags, collectionsCount, activity } = Astro.props
 
 const meta = {
   description: 'Some posts or archives of my blog',
@@ -55,6 +72,7 @@ const paginationProps = {
     <div id='content-header' class='animate'>
       <h1 class='mb-6 mt-6 text-3xl font-medium sm:mt-10'>Blog</h1>
     </div>
+    {page.currentPage === 1 && <PublicationHeatmap {activity} />}
     {
       page.data.length === 0 ? (
         <p>No posts yet.</p>
@@ -72,9 +90,19 @@ const paginationProps = {
             </div>
             {/* posts */}
             <ul class='flex flex-col gap-y-4 text-start'>
-              {page.data.map((post) => (
-                <PostPreview {post} detailed />
-              ))}
+              {page.data.map((post) =>
+                post.collection === 'blog' ? <PostPreview {post} detailed /> : (
+                  <li>
+                    <a class='block rounded-2xl border bg-background px-5 py-4 hover:bg-muted hover:text-primary' href={`/docs/${post.id}`}>
+                      <div class='mb-1 text-xs text-muted-foreground'>
+                        Note · <time datetime={post.data.publishDate?.toISOString()}>{post.data.publishDate?.toISOString().slice(0, 10)}</time>
+                      </div>
+                      <div class='font-medium'>{post.data.title}</div>
+                      <p class='text-sm text-muted-foreground'>{post.data.description}</p>
+                    </a>
+                  </li>
+                )
+              )}
             </ul>
             <Paginator {...paginationProps} />
           </section>

@@ -1,0 +1,87 @@
+---
+import PublicationHeatmap from '@/components/blog/PublicationHeatmap.astro'
+import kaggleDays from '../../content/kaggle-activity.json'
+
+const username = 'chamione'
+const leetCodeProfile = `https://leetcode.cn/u/${username}/`
+const kaggleProfile = `https://www.kaggle.com/${username}`
+
+async function loadLeetCodeCalendar() {
+  try {
+    const response = await fetch('https://leetcode.cn/graphql/noj-go/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: `query Activity($userSlug: String!) {
+          userCalendar(userSlug: $userSlug) { submissionCalendar }
+          recentACSubmissions(userSlug: $userSlug) { submitTime question { titleSlug } }
+        }`,
+        variables: { userSlug: username }
+      }),
+      signal: AbortSignal.timeout(2500)
+    })
+    if (!response.ok) return null
+    const result = await response.json()
+    const calendar = result.data?.userCalendar?.submissionCalendar
+    if (typeof calendar !== 'string') return null
+    const submissions = Object.entries(JSON.parse(calendar) as Record<string, number>).flatMap(([timestamp, count]) => {
+      const date = new Date(Number(timestamp) * 1000)
+      return Number.isFinite(date.valueOf()) && Number.isSafeInteger(count) && count > 0
+        ? [{ date: date.toISOString(), type: 'LeetCode', count }]
+        : []
+    })
+    const completed = new Map<string, Set<string>>()
+    const recent: { submitTime: number; question: { titleSlug: string } | null }[] =
+      result.data?.recentACSubmissions ?? []
+    for (const { submitTime, question } of recent) {
+      const localDate = new Date(submitTime * 1000 + 8 * 3_600_000)
+      if (!question?.titleSlug || !Number.isFinite(localDate.valueOf())) continue
+      const date = localDate.toISOString().slice(0, 10)
+      const problems = completed.get(date) ?? new Set<string>()
+      problems.add(question.titleSlug)
+      completed.set(date, problems)
+    }
+    return { submissions, completed, firstCompleteDate: [...completed.keys()].sort()[0] }
+  } catch {
+    return null
+  }
+}
+
+const leetCode = await loadLeetCodeCalendar()
+const submissions = leetCode?.submissions ?? []
+const submissionActivity = submissions.map((activity) => ({ ...activity, type: 'submission' }))
+const completionDetails = (date: string) => {
+  const oldest = leetCode?.firstCompleteDate
+  if (!oldest || date < oldest) return '— complete'
+  return `${date === oldest ? '≥ ' : ''}${leetCode?.completed.get(date)?.size ?? 0} complete`
+}
+const kaggle = Object.entries(kaggleDays as Record<string, number>).flatMap(([date, count]) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) &&
+    new Date(date).toISOString().slice(0, 10) === date && Number.isSafeInteger(count) && count >= 0
+    ? [{ date, type: 'Kaggle', count }]
+    : []
+)
+const categories = [...(leetCode ? ['LeetCode'] : []), ...(kaggle.length ? ['Kaggle'] : [])]
+---
+
+<section class='not-prose' aria-labelledby='effect'>
+    <h2 id='effect' class='mb-4 text-xl font-medium'>Effect</h2>
+    {categories.length < 2 && (
+      <p class='mb-3 text-sm text-muted-foreground'>
+        {categories.length ? `Available data: ${categories.join(', ')}.` : 'No activity data available yet.'}
+      </p>
+    )}
+    <PublicationHeatmap id='total-activity' title='Total activity' activity={[...submissions, ...kaggle]} {categories} latestFirst />
+
+    <p class='mb-2 text-sm text-muted-foreground'>
+      <a class='underline' href={leetCodeProfile}>LeetCode profile</a>
+      {' · '}{leetCode ? '颜色按提交次数显示。完成数按当天通过的题目去重，仅覆盖公开的近期记录。' : 'Submission calendar unavailable'}
+    </p>
+    <PublicationHeatmap id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} latestFirst />
+
+    <p class='mb-2 text-sm text-muted-foreground'>
+      <a class='underline' href={kaggleProfile}>Kaggle profile</a>
+      {' · '}{kaggle.length ? 'Recorded activities' : 'No recorded activities yet'}
+    </p>
+    <PublicationHeatmap id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggle.length ? ['Kaggle'] : []} latestFirst />
+</section>
