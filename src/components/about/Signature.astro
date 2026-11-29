@@ -1,13 +1,32 @@
 <div class='signature'>
   <svg role='img' aria-label='Chamione 手写签名' viewBox='0 0 279 108' fill='none'>
-    <g transform='translate(16 0) skewX(-9)' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'>
-      <path class='letters' pathLength='1' d='M 43 36 C 55 41 71 27 67 17 C 63 6 42 11 27 23 C 10 37 1 58 10 71 C 19 84 44 76 63 58 C 72 48 81.9 33 80.1 26 C 78.3 20 72 29 70.2 39 C 68.4 50 68.4 55 61.2 68 C 69.3 55 79.2 46 81.9 52 C 85.5 58 75.6 68 80.1 69 C 84.6 71 90.9 62 94.5 55 C 101.7 46 110.7 52 106.2 60 C 99.9 72 89.1 72 93.6 60 C 96.3 52 104.4 49 108.9 52 C 104.4 59 100.8 69 107.1 68 C 113.4 67 121.5 52 125.1 49 C 125.1 56 121.5 63 119.7 68 C 128.7 56 136.8 49 138.6 53 C 140.4 56 135 65 134.1 67 C 143.1 55 152.1 48 155.7 52 C 158.4 56 147.6 67 152.1 69 C 156.6 72 167.4 56 170.1 51 C 166.5 59 162 68 167.4 69 C 171.9 69 177.3 62 180.9 57 C 186.3 49 194.4 49 194.4 57 C 193.5 67 181.8 72 179.1 65 C 176.4 58 185.4 50 190.8 51 C 196.2 56 199.8 50 198 47 C 196.2 44 191.7 49 193.5 54 C 196.2 59 201.6 56 206.1 52 C 203.4 58 200.7 64 198.9 68 C 207 58 214.2 49 218.7 52 C 223.2 55 212.4 65 216.9 68 C 220.5 71 229.5 62 233.1 57 C 237.6 50 247.5 48 247.5 53 C 247.5 58 239.4 62 233.1 61 C 229.5 69 240.3 74 253.8 61' />
+    <g transform='translate(23 0) skewX(-16)' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
+      <path class='letters' pathLength='1' d='M 44 33
+C 51 33 62 20 60 14 C 57 6 38 17 26 29
+C 11 44 5 62 13 68 C 22 75 40 66 53 55
+C 64 46 76 31 80 23 C 83 17 80 16 76 21
+C 69 30 66 54 61 67
+C 65 60 74 49 80 49 C 88 49 75 64 79 67
+C 83 70 91 60 96 55
+C 101 50 106 48 108 51 C 104 48 96 53 93 60
+C 89 69 97 70 103 63 C 106 60 108 54 110 51
+C 107 58 102 66 107 67 C 113 68 120 54 124 51
+C 128 48 123 60 120 67 C 125 59 132 49 137 50
+C 143 51 136 60 134 67 C 139 59 146 49 152 50
+C 160 51 148 63 152 67
+C 157 69 166 57 171 50 C 168 58 163 67 168 67
+C 174 67 179 54 185 53
+C 180 54 176 66 181 68 C 186 70 194 63 198 55
+C 202 47 201 44 197 45 C 191 46 190 56 194 60
+C 198 65 205 56 210 49 C 208 55 203 63 202 67
+C 208 59 214 49 220 49 C 228 49 216 62 219 66
+C 222 70 230 63 236 60 C 242 57 248 54 248 51
+C 248 47 241 49 237 54 C 231 62 233 69 241 68
+C 248 67 254 60 262 61' />
       <path
         class='finish'
-        transform='matrix(0.9 0 0 1 6.3 0)'
         pathLength='1'
-        stroke-width='1.8'
-        d='M 190 31 Q 192 37 191 46 Q 185 40 180 36 Q 188 37 197 35 Q 190 41 183 45 Q 186 38 190 32'
+        d='M 175.5 38.7 a 1.3 1.3 0 0 1 0 2.6 a 1.3 1.3 0 0 1 0 -2.6 Z'
       />
     </g>
   </svg>
@@ -40,7 +59,7 @@
       stroke-dasharray: 1 2;
     }
 
-    .letters { animation-name: draw-letters; }
+    .letters { animation-name: draw-letters; animation-timing-function: linear; }
     .finish {
       animation-name: draw-finish;
       animation-timing-function: linear;
@@ -48,16 +67,15 @@
 
     @keyframes draw-letters {
       0%, 87%, 100% { stroke-dashoffset: 1.04; visibility: hidden; }
+      5% { stroke-dashoffset: .82; visibility: visible; }
+      8% { stroke-dashoffset: .74; visibility: visible; }
+      16% { stroke-dashoffset: .38; visibility: visible; }
       24%, 71% { stroke-dashoffset: 0; visibility: visible; }
     }
 
     @keyframes draw-finish {
       0%, 26%, 70%, 100% { stroke-dashoffset: 1.04; visibility: hidden; }
-      28.7%, 29.1% { stroke-dashoffset: 0.83; visibility: visible; }
-      31.4%, 31.8% { stroke-dashoffset: 0.64; visibility: visible; }
-      34.1%, 34.5% { stroke-dashoffset: 0.42; visibility: visible; }
-      36.8%, 37.2% { stroke-dashoffset: 0.21; visibility: visible; }
-      39.5%, 63% { stroke-dashoffset: 0; visibility: visible; }
+      33%, 65% { stroke-dashoffset: 0; visibility: visible; }
     }
 
   }
