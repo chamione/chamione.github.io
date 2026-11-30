@@ -155,12 +155,9 @@ services:
     links: [{ title: Vercel, url: 'https://vercel.com/' }]
   - label: CI/CD
     links: [{ title: Vercel Workflow, url: 'https://vercel.com/workflow' }]
-  - label: Comment system
-    links: [{ title: Waline, url: 'https://waline.js.org/' }]
   - label: Visits
     links:
       - { title: Supabase, url: 'https://supabase.com/' }
-      - { title: Waline, url: 'https://waline.js.org/' }
   - label: Other statistics
     links: [{ title: Substats, url: 'https://github.com/spencerwooo/substats' }]
 

@@ -28,7 +28,7 @@ const headings = [
 ]
 ---
 
-<PageLayout title={content.title} {headings} comment>
+<PageLayout title={content.title} {headings}>
   {(content.intro as string).trim().split(/\n\s*\n/).map((paragraph) => <p>{paragraph}</p>)}
 
   <h2 id='hobbies'>{content.hobbiesTitle}</h2>

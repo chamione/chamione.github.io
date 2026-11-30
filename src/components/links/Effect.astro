@@ -150,19 +150,19 @@ const categories = [
       {' · Public models, datasets, and Spaces by creation date'}
       {!liveHuggingFace && ` · Snapshot ${huggingFaceSnapshot.checkedAt.slice(0, 10)} UTC`}
     </p>
-    <PublicationHeatmap id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst />
+    <PublicationHeatmap id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst showKey={false} />
 
     <p class='mb-2 text-sm text-muted-foreground'>
       <a class='underline' href={leetCodeProfile}>LeetCode profile</a>
       {' · '}{leetCode ? '颜色按提交次数显示。完成数按当天通过的题目去重，仅覆盖公开的近期记录。' : 'Submission calendar unavailable'}
     </p>
-    <PublicationHeatmap id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} latestFirst />
+    <PublicationHeatmap id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} latestFirst showKey={false} />
 
     <p class='mb-2 text-sm text-muted-foreground'>
       <a class='underline' href={kaggleProfile}>Kaggle profile</a>
       {' · '}{kaggle.length ? 'Recorded activities' : 'No recorded activities yet'}
     </p>
-    <PublicationHeatmap id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggle.length ? ['Kaggle'] : []} latestFirst />
+    <PublicationHeatmap id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggle.length ? ['Kaggle'] : []} latestFirst showKey={false} />
 
     <section class='mb-8' aria-label='Deep-ML activity'>
       <p class='mb-2 text-sm text-muted-foreground'>
@@ -170,6 +170,6 @@ const categories = [
         {liveDeepMl?.total != null && ` · ${liveDeepMl.total} solved overall`}
         {' · '}{liveDeepMl ? 'Public daily solves' : 'Saved daily solves'}
       </p>
-      <PublicationHeatmap id='deep-ml-activity' title='Deep-ML' activity={deepMl} categories={['Deep-ML']} latestFirst />
+      <PublicationHeatmap id='deep-ml-activity' title='Deep-ML' activity={deepMl} categories={['Deep-ML']} latestFirst showKey={false} />
     </section>
 </section>

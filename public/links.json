@@ -15,6 +15,18 @@
           "intro": "求知若愚，虚怀若谷",
           "link": "https://cworld0.com/",
           "avatar": "https://gravatar.loli.net/avatar/1ffe42aa45a6b1444a786b1f32dfa8aa?s=200"
+        },
+        {
+          "name": "TonyCrane",
+          "intro": "鹤翔万里的个人主页",
+          "link": "https://tonycrane.cc/",
+          "avatar": "https://github.com/TonyCrane.png?size=160"
+        },
+        {
+          "name": "lvy-neko",
+          "intro": "lvyovo 的个人 Wiki",
+          "link": "https://lvyovo-wiki.tech/",
+          "avatar": "https://lvyovo-wiki.tech/favicon.png"
         }
       ]
     },
@@ -32,6 +44,18 @@
           "intro": "The web framework for content-driven websites",
           "link": "https://astro.build/",
           "avatar": "https://avatars.githubusercontent.com/u/44914786?s=200&v=4"
+        }
+      ]
+    },
+    {
+      "id_name": "learning-links",
+      "desc": "Learning Links",
+      "link_list": [
+        {
+          "name": "jingyaogong",
+          "intro": "MiniMind：从零开始训练语言模型",
+          "link": "https://github.com/jingyaogong",
+          "avatar": "https://github.com/jingyaogong.png?size=160"
         }
       ]
     }

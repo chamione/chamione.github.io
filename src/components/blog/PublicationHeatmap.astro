@@ -6,6 +6,7 @@ interface Props {
   categories?: string[]
   latestFirst?: boolean
   showRangeControls?: boolean
+  showKey?: boolean
   dailyDetails?: (date: string) => string
 }
 
@@ -16,6 +17,7 @@ const {
   categories = ['draft', 'publish', 'update'],
   latestFirst = false,
   showRangeControls = false,
+  showKey = true,
   dailyDetails
 } = Astro.props
 const day = 86_400_000
@@ -74,7 +76,7 @@ const weeks = Array.from({ length: ranges[0].weeks }, (_, index) => {
 })
 const summary = ({ start }: { start: number }) => {
   const total = days.slice((start - ranges[0].start) / day).reduce((sum, item) => sum + item.count, 0)
-  return `${total} activities · ${new Date(start).toISOString().slice(0, 10)} – ${today}`
+  return `${total} activities${showKey ? ` · ${new Date(start).toISOString().slice(0, 10)} – ${today}` : ''}`
 }
 const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary(range)]))
 ---
@@ -108,11 +110,11 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
       ))}
     </div>
   </div>
-  <div class='mt-3 flex items-center justify-end gap-1.5 text-xs text-muted-foreground'>
+  {showKey && <div class='legend mt-3 flex items-center justify-end gap-1.5 text-xs text-muted-foreground'>
     <span>Less</span>
     {[0, 1, 2, 3, 4].map((level) => <span class='cell' data-level={level} aria-hidden='true'></span>)}
     <span>More</span>
-  </div>
+  </div>}
 </section>
 
 <script>
@@ -191,8 +193,10 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
     display: block;
     aspect-ratio: 1;
     border-radius: 3px;
-    background: hsl(var(--muted));
+    background: #e4e9ed;
+    box-shadow: inset 0 0 0 1px rgb(20 45 36 / 10%);
   }
+  :global(.dark) .cell { background: hsl(var(--muted)); }
   .cell[data-level='1'] { background: #95d5ad; }
   .cell[data-level='2'] { background: #52b788; }
   .cell[data-level='3'] { background: #27825a; }
@@ -201,5 +205,5 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
   :global(.dark) .cell[data-level='2'] { background: #359268; }
   :global(.dark) .cell[data-level='3'] { background: #56bf89; }
   :global(.dark) .cell[data-level='4'] { background: #87e8ae; }
-  section > div:last-child .cell { width: 10px; }
+  .legend .cell { width: 10px; }
 </style>
