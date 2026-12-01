@@ -157,22 +157,82 @@ const categories = [
           class='ms-auto rounded-md border px-2 py-1 text-xs hover:bg-muted'>Details</button>
       </PublicationHeatmap>
       <div id='deep-ml-details' hidden>
-        <a href='https://github.com/chamione/deep-ml/blob/main/coverage.svg'>
+        <div class='coverage-scroll' role='region' aria-label='Deep-ML 题目覆盖图，可横向滚动' tabindex='0'>
+        <a class='coverage-image' href='https://github.com/chamione/deep-ml/blob/main/coverage.svg'>
           <img class='block h-auto w-full' loading='lazy'
             src='https://raw.githubusercontent.com/chamione/deep-ml/main/coverage.svg'
             alt='Deep-ML 题目完成覆盖图' />
         </a>
+        </div>
       </div>
     </section>
 </section>
 
 <script>
+  // External images cannot inherit the page font. Render the chart's drawing
+  // elements locally, keeping the original image as a network fallback.
+  async function applyCoverageFont(panel: HTMLElement) {
+    const img = panel.querySelector<HTMLImageElement>('.coverage-image img')
+    if (!img || img.dataset.loading) return
+    img.dataset.loading = 'true'
+    try {
+      const response = await fetch(img.src, { signal: AbortSignal.timeout(10000) })
+      if (!response.ok) return
+      const source = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement
+      if (source.localName !== 'svg' || !source.hasAttribute('viewBox')) return
+      const ns = 'http://www.w3.org/2000/svg'
+      const chart = document.createElementNS(ns, 'svg')
+      chart.setAttribute('viewBox', source.getAttribute('viewBox')!)
+      chart.setAttribute('role', 'img')
+      chart.setAttribute('aria-label', source.getAttribute('aria-label') || img.alt)
+      for (const element of source.children) {
+        const tag = element.localName
+        if (tag === 'style' || tag === 'title' || tag === 'desc') continue
+        if (!['rect', 'text', 'circle', 'line', 'path'].includes(tag)) return
+        const shape = document.createElementNS(ns, tag)
+        for (const attr of ['x', 'y', 'width', 'height', 'rx', 'ry', 'r', 'cx', 'cy', 'x1', 'y1', 'x2', 'y2', 'd', 'font-size', 'text-anchor']) {
+          if (element.hasAttribute(attr)) shape.setAttribute(attr, element.getAttribute(attr)!)
+        }
+        shape.setAttribute('data-tone', element.getAttribute('class') ?? '')
+        if (tag === 'text') shape.textContent = element.textContent
+        chart.append(shape)
+      }
+      if (chart.querySelector('text')) img.replaceWith(chart)
+    } catch {
+      // The linked original remains available if the host cannot be reached.
+    } finally {
+      delete img.dataset.loading
+    }
+  }
+
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return
     const button = event.target.closest('#deep-ml-toggle')
     const panel = document.getElementById('deep-ml-details')
     if (!button || !panel) return
     panel.hidden = !panel.hidden
+    if (!panel.hidden) void applyCoverageFont(panel)
     button.setAttribute('aria-expanded', String(!panel.hidden))
   })
 </script>
+
+<style>
+  .coverage-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  .coverage-image {
+    display: block;
+    width: max(100%, 66rem);
+  }
+  .coverage-image :global(svg) { display: block; width: 100%; height: auto; font-family: inherit; }
+  .coverage-image :global([data-tone='bg']) { fill: hsl(var(--background)); }
+  .coverage-image :global([data-tone='tx']) { fill: hsl(var(--foreground)); }
+  .coverage-image :global([data-tone='dim']) { fill: hsl(var(--muted-foreground)); }
+  .coverage-image :global([data-tone='none']) { fill: hsl(var(--border)); }
+  .coverage-image :global([data-tone='e']) { fill: #15a349; }
+  .coverage-image :global([data-tone='m']) { fill: #d08700; }
+  .coverage-image :global([data-tone='h']) { fill: #dc2626; }
+  .coverage-image :global([data-tone='u']) { fill: #a1a1aa; }
+</style>

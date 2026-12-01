@@ -174,7 +174,10 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
     background: hsl(var(--foreground));
     color: hsl(var(--background));
   }
-  .chart-scroll { overflow-x: auto; }
+  .chart-scroll {
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
   .latest-first { direction: rtl; }
   .latest-first .chart { direction: ltr; }
   .chart {
