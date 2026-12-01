@@ -1,6 +1,6 @@
 ---
 import PublicationHeatmap from '@/components/blog/PublicationHeatmap.astro'
-import kaggleDays from '../../content/kaggle-activity.json'
+import kaggleSnapshot from '../../content/kaggle-activity.json'
 import deepMlDays from '../../content/deep-ml-activity.json'
 import huggingFaceSnapshot from '../../content/huggingface-activity.json'
 
@@ -126,12 +126,12 @@ function recordedActivity(days: Record<string, number>, type: string) {
       : []
   )
 }
-const kaggle = recordedActivity(kaggleDays, 'Kaggle')
+const kaggle = recordedActivity(kaggleSnapshot.days, 'Kaggle')
 const deepMl = recordedActivity(liveDeepMl?.days ?? deepMlDays, 'Deep-ML')
 const categories = [
   'Hugging Face',
   ...(leetCode ? ['LeetCode'] : []),
-  ...(kaggle.length ? ['Kaggle'] : []),
+  ...(kaggleSnapshot.synced ? ['Kaggle'] : []),
   ...(liveDeepMl || deepMl.length ? ['Deep-ML'] : [])
 ]
 ---
@@ -149,7 +149,7 @@ const categories = [
 
     <PublicationHeatmap profileUrl={leetCodeProfile} id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} latestFirst showKey={false} />
 
-    <PublicationHeatmap profileUrl={kaggleProfile} id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggle.length ? ['Kaggle'] : []} latestFirst showKey={false} />
+    <PublicationHeatmap profileUrl={kaggleProfile} status='Competition submissions' id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggleSnapshot.synced ? ['Kaggle'] : []} latestFirst showKey={false} />
 
     <section class='mb-8' aria-label='Deep-ML activity'>
       <PublicationHeatmap profileUrl={deepMlProfile} status={liveDeepMl?.total != null ? `${liveDeepMl.total} solved` : liveDeepMl ? undefined : 'Saved data'} id='deep-ml-activity' title='Deep-ML' activity={deepMl} categories={['Deep-ML']} latestFirst showKey={false}>

@@ -79,6 +79,7 @@ const weeks = Array.from({ length: ranges[0].weeks }, (_, index) => {
   }
 })
 const summary = ({ start }: { start: number }) => {
+  if (categories.length === 0) return 'Activity data unavailable'
   const total = days.slice((start - ranges[0].start) / day).reduce((sum, item) => sum + item.count, 0)
   return `${total} activities${showKey ? ` · ${new Date(start).toISOString().slice(0, 10)} – ${today}` : ''}`
 }
