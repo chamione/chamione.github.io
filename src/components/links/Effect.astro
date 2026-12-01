@@ -145,31 +145,34 @@ const categories = [
     )}
     <PublicationHeatmap id='total-activity' title='Total activity' activity={[...huggingFace, ...submissions, ...kaggle, ...deepMl]} {categories} latestFirst showRangeControls />
 
-    <p class='mb-2 text-sm text-muted-foreground'>
-      <a class='underline' href={huggingFaceProfile}>Hugging Face profile</a>
-      {' · Public models, datasets, and Spaces by creation date'}
-      {!liveHuggingFace && ` · Snapshot ${huggingFaceSnapshot.checkedAt.slice(0, 10)} UTC`}
-    </p>
-    <PublicationHeatmap id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst showKey={false} />
+    <PublicationHeatmap profileUrl={huggingFaceProfile} status={liveHuggingFace ? undefined : `Snapshot ${huggingFaceSnapshot.checkedAt.slice(0, 10)}`} id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst showKey={false} />
 
-    <p class='mb-2 text-sm text-muted-foreground'>
-      <a class='underline' href={leetCodeProfile}>LeetCode profile</a>
-      {' · '}{leetCode ? '颜色按提交次数显示。完成数按当天通过的题目去重，仅覆盖公开的近期记录。' : 'Submission calendar unavailable'}
-    </p>
-    <PublicationHeatmap id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} latestFirst showKey={false} />
+    <PublicationHeatmap profileUrl={leetCodeProfile} id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} latestFirst showKey={false} />
 
-    <p class='mb-2 text-sm text-muted-foreground'>
-      <a class='underline' href={kaggleProfile}>Kaggle profile</a>
-      {' · '}{kaggle.length ? 'Recorded activities' : 'No recorded activities yet'}
-    </p>
-    <PublicationHeatmap id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggle.length ? ['Kaggle'] : []} latestFirst showKey={false} />
+    <PublicationHeatmap profileUrl={kaggleProfile} id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggle.length ? ['Kaggle'] : []} latestFirst showKey={false} />
 
     <section class='mb-8' aria-label='Deep-ML activity'>
-      <p class='mb-2 text-sm text-muted-foreground'>
-        <a class='underline' href={deepMlProfile}>Deep-ML profile</a>
-        {liveDeepMl?.total != null && ` · ${liveDeepMl.total} solved overall`}
-        {' · '}{liveDeepMl ? 'Public daily solves' : 'Saved daily solves'}
-      </p>
-      <PublicationHeatmap id='deep-ml-activity' title='Deep-ML' activity={deepMl} categories={['Deep-ML']} latestFirst showKey={false} />
+      <PublicationHeatmap profileUrl={deepMlProfile} status={liveDeepMl?.total != null ? `${liveDeepMl.total} solved` : liveDeepMl ? undefined : 'Saved data'} id='deep-ml-activity' title='Deep-ML' activity={deepMl} categories={['Deep-ML']} latestFirst showKey={false}>
+        <button slot='action' type='button' id='deep-ml-toggle' aria-controls='deep-ml-details' aria-expanded='false'
+          class='ms-auto rounded-md border px-2 py-1 text-xs hover:bg-muted'>Details</button>
+      </PublicationHeatmap>
+      <div id='deep-ml-details' hidden>
+        <a href='https://github.com/chamione/deep-ml/blob/main/coverage.svg'>
+          <img class='block h-auto w-full' loading='lazy'
+            src='https://raw.githubusercontent.com/chamione/deep-ml/main/coverage.svg'
+            alt='Deep-ML 题目完成覆盖图' />
+        </a>
+      </div>
     </section>
 </section>
+
+<script>
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return
+    const button = event.target.closest('#deep-ml-toggle')
+    const panel = document.getElementById('deep-ml-details')
+    if (!button || !panel) return
+    panel.hidden = !panel.hidden
+    button.setAttribute('aria-expanded', String(!panel.hidden))
+  })
+</script>

@@ -1,6 +1,8 @@
 ---
 interface Props {
   activity: { date: string; type: string; count?: number }[]
+  status?: string
+  profileUrl?: string
   title?: string
   id?: string
   categories?: string[]
@@ -12,6 +14,8 @@ interface Props {
 
 const {
   activity,
+  profileUrl,
+  status,
   title = 'Publishing activity',
   id = 'publication-activity',
   categories = ['draft', 'publish', 'update'],
@@ -83,7 +87,12 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
 
 <section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-range-summaries={JSON.stringify(summaries)}>
   <div class='mb-3 flex flex-wrap items-baseline justify-between gap-2'>
-    <h2 {id} class='font-medium'>{title}</h2>
+    <div class='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
+      <h2 {id} class='font-medium'>{title}</h2>
+      {profileUrl && <a href={profileUrl} aria-label={`${title} profile`} class='text-xs text-muted-foreground underline'>Profile</a>}
+      {status && <span class='text-xs text-muted-foreground'>{status}</span>}
+    </div>
+    <slot name='action' />
     {showRangeControls && <div class='range-switcher' role='group' aria-label='Heatmap date range'>
       {ranges.map((range) => (
         <button
