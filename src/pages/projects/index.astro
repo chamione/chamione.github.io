@@ -3,6 +3,11 @@ import PageLayout from '@/layouts/CommonPage.astro'
 
 import PublicationHeatmap from '@/components/blog/PublicationHeatmap.astro'
 
+import huggingFaceSnapshot from '../../content/huggingface-activity.json'
+
+const username = 'chamione'
+const huggingFaceProfile = `https://huggingface.co/${username}`
+
 async function loadGitHubActivity() {
   try {
     const response = await fetch('https://github-contributions-api.jogruber.de/v4/chamione', {
@@ -16,12 +21,47 @@ async function loadGitHubActivity() {
     return null
   }
 }
-const github = await loadGitHubActivity()
+async function loadHuggingFaceActivity() {
+  try {
+    const signal = AbortSignal.timeout(3000)
+    const repositories = await Promise.all(['models', 'datasets', 'spaces'].map(async (kind) => {
+      let url: URL | null = new URL(`https://huggingface.co/api/${kind}`)
+      url.searchParams.set('author', username)
+      url.searchParams.append('expand[]', 'createdAt')
+      const entries: { createdAt?: string }[] = []
+      while (url) {
+        const response = await fetch(url, { signal })
+        if (!response.ok) throw new Error('Hugging Face activity unavailable')
+        const page = await response.json()
+        if (!Array.isArray(page)) throw new Error('Invalid Hugging Face repository list')
+        entries.push(...page)
+        const next = response.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1]
+        const nextUrl: URL | null = next ? new URL(next, url) : null
+        url = nextUrl?.origin === 'https://huggingface.co' ? nextUrl : null
+      }
+      return entries
+    }))
+    return repositories.flat().flatMap(({ createdAt }) =>
+      createdAt && Number.isFinite(Date.parse(createdAt))
+        ? [{ date: createdAt, type: 'Hugging Face' }]
+        : []
+    )
+  } catch {
+    return null
+  }
+}
+
+const [github, liveHuggingFace] = await Promise.all([loadGitHubActivity(), loadHuggingFaceActivity()])
+const huggingFace = liveHuggingFace ?? (huggingFaceSnapshot.dates as string[]).map((date) => ({
+  date,
+  type: 'Hugging Face'
+}))
 ---
 
 <PageLayout title='Projects'>
   <div class='not-prose'>
-    {github ? <PublicationHeatmap id='github-activity' title='GitHub activity' activity={github} categories={['contributions']} latestFirst showRangeControls />
+    {github ? <PublicationHeatmap id='github-activity' title='GitHub activity' profileUrl='https://github.com/chamione' activity={github} categories={['contributions']} latestFirst showRangeControls />
       : <p>GitHub activity is unavailable. <a href='https://github.com/chamione'>View Chamione on GitHub</a></p>}
+    <PublicationHeatmap profileUrl={huggingFaceProfile} status={liveHuggingFace ? undefined : `Snapshot ${huggingFaceSnapshot.checkedAt.slice(0, 10)}`} id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst showRangeControls />
   </div>
 </PageLayout>

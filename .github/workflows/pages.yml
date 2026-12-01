@@ -36,6 +36,7 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: python scripts/sync-kaggle.py
+      - run: cp src/content/kaggle-activity.json public/kaggle-activity.json
       - run: bun run astro build
         env:
           DEPLOY_TARGET: github-pages
