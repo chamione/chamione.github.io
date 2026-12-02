@@ -1,4 +1,5 @@
 ---
+import { calendarRanges, dateKey, day } from '../../utils/heatmap-calendar'
 interface Props {
   activity: { date: string; type: string; count?: number }[]
   status?: string
@@ -24,20 +25,9 @@ const {
   showKey = true,
   dailyDetails
 } = Astro.props
-const day = 86_400_000
-const dateKey = (timestamp: number) => new Date(timestamp + 8 * 3_600_000).toISOString().slice(0, 10)
 const today = dateKey(Date.now())
 const end = Date.parse(today)
-const rangeOptions = [['3Y', 36], ['1Y', 12], ['6M', 6], ['3M', 3], ['1M', 1]] as const
-const ranges = rangeOptions.map(([label, months]) => {
-  const cutoff = new Date(end)
-  cutoff.setUTCDate(1)
-  cutoff.setUTCMonth(cutoff.getUTCMonth() - months)
-  const lastDay = new Date(Date.UTC(cutoff.getUTCFullYear(), cutoff.getUTCMonth() + 1, 0))
-  cutoff.setUTCDate(Math.min(new Date(end).getUTCDate(), lastDay.getUTCDate()))
-  const start = cutoff.getTime() - cutoff.getUTCDay() * day
-  return { label, start, weeks: Math.ceil(((end - start) / day + 1) / 7) }
-})
+const ranges = calendarRanges(end)
 const start = ranges[0].start
 const initial = ranges[1]
 const counts = new Map<string, Map<string, number>>()
@@ -86,7 +76,7 @@ const summary = ({ start }: { start: number }) => {
 const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary(range)]))
 ---
 
-<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-range-summaries={JSON.stringify(summaries)}>
+<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-through={today} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
   <div class='mb-3 flex flex-wrap items-baseline justify-between gap-2'>
     <div class='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
       <h2 {id} class='font-medium'>{title}</h2>
@@ -113,8 +103,8 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
           <span class='month' data-month={week.month} data-first-month={week.firstMonth}>
             {week.month || (week.first === initial.start ? week.firstMonth : '')}
           </span>
-          {week.days.map(({ label, level }) => (
-            <span class='cell' data-level={level} title={label}></span>
+          {week.days.map(({ label, level, count }) => (
+            <span class='cell' data-level={level} data-count={count} title={label}></span>
           ))}
         </div>
       ))}
@@ -128,6 +118,74 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
 </section>
 
 <script>
+  import { calendarRanges, dateKey, day } from '../../utils/heatmap-calendar'
+
+  function refreshCalendars() {
+    const today = dateKey(Date.now())
+    const end = Date.parse(today)
+    const ranges = calendarRanges(end)
+    for (const member of document.querySelectorAll<HTMLElement>('[data-activity-heatmap]')) {
+      const through = member.dataset.through
+      if (!through || through >= today) continue
+      const chart = member.querySelector<HTMLElement>('.chart')
+      const template = chart?.querySelector<HTMLElement>('.week')
+      if (!chart || !template) continue
+      const templateCell = template.querySelector<HTMLElement>('.cell')!
+      const cells = new Map(Array.from(chart.querySelectorAll<HTMLElement>('.cell'), cell =>
+        [cell.title.slice(0, 10), cell] as const))
+      const group = member.closest('[data-heatmap-group]') ?? member
+      const active = group.querySelector('[aria-pressed="true"]')?.textContent?.trim() ?? '1Y'
+      const selected = ranges.find(range => range.label === active) ?? ranges[1]
+      const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
+      const fragment = document.createDocumentFragment()
+      const totals = new Map<number, number>()
+      let total = 0
+      for (let first = ranges[0].start; first <= end; first += 7 * day) {
+        totals.set(first, total)
+        const week = template.cloneNode(false) as HTMLElement
+        week.dataset.activityWeek = String(first)
+        week.hidden = first < selected.start
+        const label = template.querySelector<HTMLElement>('.month')!.cloneNode(false) as HTMLElement
+        week.append(label)
+        let monthLabel = ''
+        for (let time = first; time <= Math.min(end, first + 6 * day); time += day) {
+          const date = new Date(time).toISOString().slice(0, 10)
+          if (new Date(time).getUTCDate() === 1) monthLabel = month.format(time)
+          let cell = cells.get(date)
+          if (!cell) {
+            cell = templateCell.cloneNode(false) as HTMLElement
+            cell.dataset.level = '0'
+            cell.dataset.count = '0'
+            cell.title = date + ' · Awaiting sync'
+          }
+          total += Number(cell.dataset.count)
+          week.append(cell)
+        }
+        const nextMonth = Date.UTC(new Date(first).getUTCFullYear(), new Date(first).getUTCMonth() + 1, 1)
+        label.dataset.month = monthLabel
+        label.dataset.firstMonth = nextMonth <= first + 20 * day ? '' : month.format(first)
+        label.textContent = monthLabel || (first === selected.start ? label.dataset.firstMonth : '')
+        fragment.append(week)
+      }
+      chart.replaceChildren(fragment)
+      chart.style.setProperty('--weeks', String(selected.weeks))
+      const summaries = Object.fromEntries(ranges.map(range => [range.start,
+        member.dataset.available === 'false' ? 'Activity data unavailable' :
+          `${total - totals.get(range.start)!} activities${member.dataset.showDates === 'true' ? ` · ${dateKey(range.start)} – ${today}` : ''}`
+      ]))
+      member.dataset.rangeSummaries = JSON.stringify(summaries)
+      member.querySelector('[data-activity-summary]')!.textContent = summaries[selected.start]
+      member.querySelectorAll<HTMLElement>('button[data-range-start]').forEach((button, index) => {
+        button.dataset.rangeStart = String(ranges[index].start)
+        button.dataset.rangeWeeks = String(ranges[index].weeks)
+      })
+      member.dataset.through = today
+    }
+  }
+  refreshCalendars()
+  document.addEventListener('astro:page-load', refreshCalendars)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCalendars() })
+  window.setInterval(refreshCalendars, 60000)
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return
     const button = event.target.closest<HTMLButtonElement>('button[data-range-start]')
