@@ -128,7 +128,7 @@ const categories = [
     )}
     <PublicationHeatmap id='total-activity' title='Total activity' activity={[...submissions, ...kaggle, ...deepMl]} {categories} latestFirst showRangeControls />
 
-    <PublicationHeatmap profileUrl={leetCodeProfile} id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} latestFirst showKey={false} />
+    <PublicationHeatmap profileUrl={leetCodeProfile} id='leetcode-activity' title='LeetCode' activity={submissionActivity} categories={leetCode ? ['submission'] : []} dailyDetails={completionDetails} emptyDailyDetails={leetCode ? '0 complete' : undefined} latestFirst showKey={false} />
 
     <PublicationHeatmap profileUrl={kaggleProfile} status='Competition submissions' id='kaggle-activity' title='Kaggle' activity={kaggle} categories={kaggleSnapshot.synced ? ['Kaggle'] : []} latestFirst showKey={false} />
 

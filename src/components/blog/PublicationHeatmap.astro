@@ -10,6 +10,7 @@ interface Props {
   latestFirst?: boolean
   showRangeControls?: boolean
   showKey?: boolean
+  emptyDailyDetails?: string
   dailyDetails?: (date: string) => string
 }
 
@@ -23,6 +24,7 @@ const {
   latestFirst = false,
   showRangeControls = false,
   showKey = true,
+  emptyDailyDetails,
   dailyDetails
 } = Astro.props
 const today = dateKey(Date.now())
@@ -73,10 +75,11 @@ const summary = ({ start }: { start: number }) => {
   const total = days.slice((start - ranges[0].start) / day).reduce((sum, item) => sum + item.count, 0)
   return `${total} activities${showKey ? ` · ${new Date(start).toISOString().slice(0, 10)} – ${today}` : ''}`
 }
+const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDetails].filter(Boolean).join(' · ') || 'Activity data unavailable'
 const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary(range)]))
 ---
 
-<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-through={today} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
+<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-through={today} data-empty-label={emptyLabel} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
   <div class='mb-3 flex flex-wrap items-baseline justify-between gap-2'>
     <div class='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
       <h2 {id} class='font-medium'>{title}</h2>
@@ -156,7 +159,7 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
             cell = templateCell.cloneNode(false) as HTMLElement
             cell.dataset.level = '0'
             cell.dataset.count = '0'
-            cell.title = date + ' · Awaiting sync'
+            cell.title = `${date} · ${member.dataset.emptyLabel}`
           }
           total += Number(cell.dataset.count)
           week.append(cell)
@@ -169,7 +172,8 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
       }
       chart.replaceChildren(fragment)
       chart.style.setProperty('--weeks', String(selected.weeks))
-      const summaries = Object.fromEntries(ranges.map(range => [range.start,
+      const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDetails].filter(Boolean).join(' · ') || 'Activity data unavailable'
+const summaries = Object.fromEntries(ranges.map(range => [range.start,
         member.dataset.available === 'false' ? 'Activity data unavailable' :
           `${total - totals.get(range.start)!} activities${member.dataset.showDates === 'true' ? ` · ${dateKey(range.start)} – ${today}` : ''}`
       ]))
@@ -208,7 +212,8 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
         if (label) label.textContent = label.dataset.month || (date === start ? label.dataset.firstMonth ?? '' : '')
       })
       chart.style.setProperty('--weeks', button.dataset.rangeWeeks ?? '53')
-      const summaries = JSON.parse(member.dataset.rangeSummaries ?? '{}')
+      const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDetails].filter(Boolean).join(' · ') || 'Activity data unavailable'
+const summaries = JSON.parse(member.dataset.rangeSummaries ?? '{}')
       summary.textContent = summaries[start] ?? ''
       viewport.scrollLeft = viewport.classList.contains('latest-first') ? 0 : viewport.scrollWidth
     }
