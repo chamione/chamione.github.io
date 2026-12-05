@@ -33,6 +33,10 @@ const path = Astro.url.pathname
   }
 </div>
 
+<style>
+  #walinePageInfo:has(.waline-pageview-count:empty) { display: none; }
+</style>
+
 <script>
   import type { WalineAbort } from '@waline/client'
   import { commentCount } from '@waline/client/comment'
@@ -44,7 +48,7 @@ const path = Astro.url.pathname
     const serverURL = container.dataset.serverUrl
     const comment = container.dataset.comment === 'true'
     const path = window.location.pathname
-    const update = !['localhost', '127.0.0.1'].includes(window.location.hostname)
+    const update = import.meta.env.PROD && !['localhost', '127.0.0.1'].includes(window.location.hostname)
 
     if (serverURL) {
       const abortPageview = pageviewCount({

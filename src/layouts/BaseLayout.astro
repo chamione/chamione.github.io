@@ -6,6 +6,7 @@ import config from '@/site-config'
 
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseLayout /> component.
+import PageInfo from '@/components/waline/PageInfo.astro'
 import '@/assets/styles/global.css'
 import '@/assets/styles/app.css'
 
@@ -45,6 +46,10 @@ const {
       <div class='flex-1 w-full'>
         <slot />
       </div>
+      {config.integ.waline.server && <PageInfo class='mt-4 text-center' />}
+      {import.meta.env.DEV && import.meta.env.WALINE_PREVIEW === '1' && !config.integ.waline.server && (
+        <div class='mt-4 text-center text-sm text-muted-foreground'>128 views (preview)</div>
+      )}
       <Footer />
     </div>
 

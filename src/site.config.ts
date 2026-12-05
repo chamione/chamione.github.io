@@ -165,7 +165,7 @@ export const integ: IntegrationUserConfig = {
   waline: {
     enable: false,
     // Server service link
-    server: '',
+    server: import.meta.env.WALINE_SERVER_URL?.trim() || '',
     // Show meta info for comments
     showMeta: false,
     // Refer https://waline.js.org/en/guide/features/emoji.html
