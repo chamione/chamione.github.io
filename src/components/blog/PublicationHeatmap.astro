@@ -172,8 +172,7 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
       }
       chart.replaceChildren(fragment)
       chart.style.setProperty('--weeks', String(selected.weeks))
-      const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDetails].filter(Boolean).join(' · ') || 'Activity data unavailable'
-const summaries = Object.fromEntries(ranges.map(range => [range.start,
+      const summaries = Object.fromEntries(ranges.map(range => [range.start,
         member.dataset.available === 'false' ? 'Activity data unavailable' :
           `${total - totals.get(range.start)!} activities${member.dataset.showDates === 'true' ? ` · ${dateKey(range.start)} – ${today}` : ''}`
       ]))
@@ -212,8 +211,7 @@ const summaries = Object.fromEntries(ranges.map(range => [range.start,
         if (label) label.textContent = label.dataset.month || (date === start ? label.dataset.firstMonth ?? '' : '')
       })
       chart.style.setProperty('--weeks', button.dataset.rangeWeeks ?? '53')
-      const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDetails].filter(Boolean).join(' · ') || 'Activity data unavailable'
-const summaries = JSON.parse(member.dataset.rangeSummaries ?? '{}')
+      const summaries = JSON.parse(member.dataset.rangeSummaries ?? '{}')
       summary.textContent = summaries[start] ?? ''
       viewport.scrollLeft = viewport.classList.contains('latest-first') ? 0 : viewport.scrollWidth
     }
