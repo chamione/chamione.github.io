@@ -1,82 +1,73 @@
-<div class='signature'>
-  <svg role='img' aria-label='Chamione 手写签名' viewBox='0 0 279 108' fill='none'>
-    <g transform='translate(23 0) skewX(-16)' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>
-      <path class='letters' pathLength='1' d='M 44 33
-C 51 33 62 20 60 14 C 57 6 38 17 26 29
-C 11 44 5 62 13 68 C 22 75 40 66 53 55
-C 64 46 76 31 80 23 C 83 17 80 16 76 21
-C 69 30 66 54 61 67
-C 65 60 74 49 80 49 C 88 49 75 64 79 67
-C 83 70 91 60 96 55
-C 101 50 106 48 108 51 C 104 48 96 53 93 60
-C 89 69 97 70 103 63 C 106 60 108 54 110 51
-C 107 58 102 66 107 67 C 113 68 120 54 124 51
-C 128 48 123 60 120 67 C 125 59 132 49 137 50
-C 143 51 136 60 134 67 C 139 59 146 49 152 50
-C 160 51 148 63 152 67
-C 157 69 166 57 171 50 C 168 58 163 67 168 67
-C 174 67 179 54 185 53
-C 180 54 176 66 181 68 C 186 70 194 63 198 55
-C 202 47 201 44 197 45 C 191 46 190 56 194 60
-C 198 65 205 56 210 49 C 208 55 203 63 202 67
-C 208 59 214 49 220 49 C 228 49 216 62 219 66
-C 222 70 230 63 236 60 C 242 57 248 54 248 51
-C 248 47 241 49 237 54 C 231 62 233 69 241 68
-C 248 67 254 60 262 61' />
-      <path
-        class='finish'
-        pathLength='1'
-        d='M 175.5 38.7 a 1.3 1.3 0 0 1 0 2.6 a 1.3 1.3 0 0 1 0 -2.6 Z'
-      />
-    </g>
-  </svg>
-</div>
+<svg class="autograph" viewBox="0 0 230 96" role="img" aria-label="Chamione 手写签名"
+  fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(4 -2)">
+  <path class="script" stroke-width="2.45" pathLength="1" d="
+    M39 51 C49 48.6 58.5 43 56.8 37.8
+    C54.6 31.1 36.6 32.2 22 39.5 C9.4 45.8 1.7 55.3 4.1 62.3
+    C6.5 69.3 22.8 71.2 40 68.1 C54.6 65.5 65 57.4 72 48
+    C77.6 40.5 81 35.4 78 35.8 C72 36.6 62 58.5 59 68
+    C64 61.2 70 51.2 74.1 50.8 C80.7 50.2 68 66.5 72 67.9
+    C76.3 69.9 81.8 61.3 87.3 56.7 C91.7 53.2 96.1 51.7 98.3 54.9
+    C95 51.6 87.3 54.7 84 61.5 C80.7 68.2 87.3 71.7 93.9 63.4
+    Q98.3 57.9 100.5 53.1 C98.3 58.9 92.8 66.3 97.2 67.8
+    C101.6 69.2 108.2 57.9 112.6 55.3 C117 52.7 111.5 62.2 109.3 68
+    C113.7 62.4 120.3 53 124.7 54.2 C129.1 55.4 121.4 64 120.3 68
+    C125.8 61.2 132.4 52.5 136.8 53.8 C141.2 55.2 130.2 65.5 134.6 67.7
+    C139 70 145.6 59.6 150 54.8 C147.8 59.8 142.3 66.3 146.7 67.7
+    C151.1 68.8 155.5 59.8 161 57.2 C163.2 56.6 165.4 55.9 166.5 56.1
+    C162.1 54.4 156.6 58.8 155.5 63.8 C154.4 69.8 161 70.2 166.5 64.1
+    C172 58.1 173.1 51.2 169.8 50.7 C166.5 50.1 164.3 55.7 166.5 59.1
+    C168.7 62.5 173.1 62.2 177.5 58 Q180.8 54.1 181.9 55.2
+    C183 56.2 178.6 64 177.5 68 C183 61.2 190.7 52.5 195.1 54.7
+    C199.5 56.9 189.6 65.5 194 67.7 C198.4 69.8 201.7 63.9 206.1 62.1
+    C210.5 60.2 217.1 55.2 214.9 54.2 C211.6 52.2 205 58 203.9 63
+    C202.8 68 207.2 70.1 211.6 67.2 Q214.9 65.2 217.1 63.2" />
+  <path class="dot" stroke-width="2.4" pathLength="1" d="M153.3 45 q2 -2 1.7 .2 q-.4 2 -2 2" />
+  </g>
+</svg>
+
+<script>
+  function observeSignature() {
+    const signature = document.querySelector<SVGSVGElement>('svg.autograph')
+    if (!signature || signature.dataset.observed) return
+    signature.dataset.observed = 'true'
+    const observer = new IntersectionObserver(([entry]) => {
+      signature.classList.toggle('writing', entry.intersectionRatio >= 0.9)
+    }, { threshold: [0, 0.9] })
+    observer.observe(signature)
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true })
+  }
+  observeSignature()
+  document.addEventListener('astro:page-load', observeSignature)
+</script>
 
 <style>
-  .signature {
-    width: min(80%, 12.648rem);
+  .autograph {
+    display: block;
+    width: min(80%, 13.4rem);
+    height: auto;
     margin: 1rem 0 0 auto;
     color: #000;
   }
-
-  :global(.dark) .signature {
-    color: #fff;
-  }
-
-  svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
+  :global(.dark) .autograph { color: #fff; }
   @media (prefers-reduced-motion: no-preference) {
-    path {
-      animation: 6s ease-in-out 500ms infinite both;
+    .autograph { --cycle: 6s; opacity: 0; }
+    .autograph.writing { animation: fade var(--cycle) ease-in-out .15s infinite both; }
+    path { stroke-dasharray: 1 2; }
+    .writing .script { animation: write var(--cycle) linear .15s infinite both; }
+    .writing .dot { animation: dot var(--cycle) ease-out .15s infinite both; }
+    @keyframes write {
+      0% { stroke-dashoffset: 1.05; }
+      12% { stroke-dashoffset: .67; }
+      32%, 100% { stroke-dashoffset: 0; }
     }
-
-    .letters,
-    .finish {
-      stroke-dasharray: 1 2;
+    @keyframes dot {
+      0%, 33% { stroke-dashoffset: 2; visibility: hidden; }
+      37%, 100% { stroke-dashoffset: 0; visibility: visible; }
     }
-
-    .letters { animation-name: draw-letters; animation-timing-function: linear; }
-    .finish {
-      animation-name: draw-finish;
-      animation-timing-function: linear;
+    @keyframes fade {
+      0%, 92%, 100% { opacity: 0; }
+      1%, 76% { opacity: 1; }
     }
-
-    @keyframes draw-letters {
-      0%, 87%, 100% { stroke-dashoffset: 1.04; visibility: hidden; }
-      5% { stroke-dashoffset: .82; visibility: visible; }
-      8% { stroke-dashoffset: .74; visibility: visible; }
-      16% { stroke-dashoffset: .38; visibility: visible; }
-      24%, 71% { stroke-dashoffset: 0; visibility: visible; }
-    }
-
-    @keyframes draw-finish {
-      0%, 26%, 70%, 100% { stroke-dashoffset: 1.04; visibility: hidden; }
-      33%, 65% { stroke-dashoffset: 0; visibility: visible; }
-    }
-
   }
 </style>
