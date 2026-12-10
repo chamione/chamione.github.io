@@ -1,0 +1,49 @@
+<svg id="about-signature" viewBox="207 175 854 437" role="img" aria-label="Chamione 手写签名" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path class="name" pathLength="1" stroke-width="5.8" d="
+    M649 303 C652 239 581 199 494 199 C357 192 251 266 232 369
+    C214 478 273 566 377 579 C461 591 606 570 681 522
+    C700 509 687 494 659 491 C596 482 464 478 425 474
+    C393 475 401 454 417 459 C439 464 433 499 425 555
+    C439 543 457 514 466 520 C472 524 464 546 466 552
+    C475 553 486 534 497 527 C506 520 513 521 512 527
+    C507 519 490 528 488 539 C485 551 495 551 513 524
+    C511 537 504 550 515 545 Q524 540 534 524
+    C538 520 538 526 531 545 C544 531 553 520 558 523
+    C562 527 553 538 551 544 C563 529 574 519 578 523
+    C583 529 568 545 580 542 Q591 538 600 523
+    C596 532 589 544 600 540 Q610 538 621 526
+    C612 528 605 539 613 542 C624 545 637 526 632 521
+    C626 516 621 524 627 529 Q636 532 646 521
+    L641 539 C651 529 662 518 667 521 C673 526 659 537 668 537
+    C682 536 701 527 717 525 C760 516 820 501 862 497
+    C800 495 713 490 696 509 C680 531 726 546 781 547
+    C855 549 931 546 986 543 C1003 542 1015 531 1010 522
+    C1004 514 973 517 968 526 C964 535 995 540 1036 547" />
+  <circle class="dot" cx="603" cy="510" r="3.9" fill="currentColor" stroke="none" />
+</svg>
+
+<script>
+  function observeAutograph() {
+    const svg = document.getElementById('about-signature')
+    if (!svg || svg.dataset.observed) return
+    svg.dataset.observed = 'true'
+    const observer = new IntersectionObserver(([entry]) => svg.classList.toggle('writing', entry.isIntersecting), { threshold: 0.9 })
+    observer.observe(svg)
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true })
+  }
+  observeAutograph()
+  document.addEventListener('astro:page-load', observeAutograph)
+</script>
+
+<style>
+  svg { display: block; width: min(80%, 15rem); height: auto; margin: 1rem 0 0 auto; color: #253c84; }
+  :global(.dark) svg { color: #d2dcff; }
+  @media (prefers-reduced-motion: no-preference) {
+    .writing { animation: fade 6s linear infinite both; }
+    .writing .name { stroke-dasharray: 1 2; animation: write 6s linear infinite both; }
+    .writing .dot { animation: dot 6s ease-in-out infinite both; }
+    @keyframes write { 0% { stroke-dashoffset: 1.02; } 14% { stroke-dashoffset: .59; } 42%, 100% { stroke-dashoffset: 0; } }
+    @keyframes dot { 0%, 48% { opacity: 0; } 53%, 100% { opacity: 1; } }
+    @keyframes fade { 0%, 96%, 100% { opacity: 0; } 2%, 82% { opacity: 1; } }
+  }
+</style>
