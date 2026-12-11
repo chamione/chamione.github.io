@@ -9,10 +9,7 @@ intro: |-
 
   你好，我是Chamione。
 
-  目前在上海交通大学计算机学院攻读博士学位。
-  我的研究方向仍然处于探索当中，人应该专注自己热爱的事情。
-
-  我期待通过实习丰富自己的经历。
+  目前在上海交通大学计算机学院攻读博士学位，并专注自己热爱的事情。
 
 
 # 爱好。每项占一行，复制一行可添加新条目。
@@ -63,7 +60,7 @@ toolGroups:
         description: 'Reference Management'
         href: 'https://www.zotero.org/'
         icon: 'zotero.png'
-      - name: 'Didd'
+      - name: 'Dida'
         description: 'Task Management'
         herf: 'https://dida365.com/'
         icon: 'dida.svg'
