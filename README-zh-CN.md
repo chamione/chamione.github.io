@@ -1,6 +1,6 @@
 # Astro Theme Pure
 
-[English](./README.md) | 简体中文
+[English](./README-theme.md) | 简体中文
 
 一个由 Astro 构建的，轻便简洁、快速强大的博客 & 文档主题。
 
@@ -152,3 +152,5 @@ bun preview
 本项目基于 Apache 2.0 许可证。
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=cworld1/astro-theme-pure&type=Date)](https://star-history.dera.page/#cworld1/astro-theme-pure&Date)
+
+<!-- 本站修改了英文主题文档的链接。 -->
