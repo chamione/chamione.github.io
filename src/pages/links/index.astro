@@ -16,7 +16,7 @@ const headings = [
 ]
 
 const { friends } = links
-const linksConf = config.integ.links
+const linksConf = config.integ.links ?? { logbook: [], applyTip: [] }
 const linkEditPage = 'https://github.com/chamione/chamione.github.io/edit/main/public/links.json'
 ---
 

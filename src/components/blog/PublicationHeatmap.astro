@@ -9,6 +9,7 @@ interface Props {
   categories?: string[]
   latestFirst?: boolean
   showRangeControls?: boolean
+  limitToOneYear?: boolean
   showKey?: boolean
   emptyDailyDetails?: string
   dailyDetails?: (date: string) => string
@@ -29,9 +30,9 @@ const {
 } = Astro.props
 const today = dateKey(Date.now())
 const end = Date.parse(today)
-const ranges = calendarRanges(end)
+const ranges = calendarRanges(end).slice(Astro.props.limitToOneYear ? 1 : 0)
 const start = ranges[0].start
-const initial = ranges[1]
+const initial = ranges.find(range => range.label === '1Y')!
 const counts = new Map<string, Map<string, number>>()
 
 for (const { date, type, count = 1 } of activity) {
@@ -79,7 +80,7 @@ const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDe
 const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary(range)]))
 ---
 
-<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-through={today} data-empty-label={emptyLabel} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
+<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-limit-year={Astro.props.limitToOneYear || undefined} data-through={today} data-empty-label={emptyLabel} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
   <div class='mb-3 flex flex-wrap items-baseline justify-between gap-2'>
     <div class='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
       <h2 {id} class='font-medium'>{title}</h2>
@@ -126,7 +127,7 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
   function refreshCalendars() {
     const today = dateKey(Date.now())
     const end = Date.parse(today)
-    const ranges = calendarRanges(end)
+    const allRanges = calendarRanges(end)
     for (const member of document.querySelectorAll<HTMLElement>('[data-activity-heatmap]')) {
       const through = member.dataset.through
       if (!through || through >= today) continue
@@ -138,7 +139,8 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
         [cell.title.slice(0, 10), cell] as const))
       const group = member.closest('[data-heatmap-group]') ?? member
       const active = group.querySelector('[aria-pressed="true"]')?.textContent?.trim() ?? '1Y'
-      const selected = ranges.find(range => range.label === active) ?? ranges[1]
+      const ranges = member.hasAttribute('data-limit-year') ? allRanges.slice(1) : allRanges
+      const selected = ranges.find(range => range.label === active) ?? allRanges[1]
       const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
       const fragment = document.createDocumentFragment()
       const totals = new Map<number, number>()
