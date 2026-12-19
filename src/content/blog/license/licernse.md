@@ -105,24 +105,24 @@ CC 协议由四种基本许可要素组成，如下图所示：
 
 | 标识 | 许可要素 | 英文名称 | 含义 |
 | :---: | --- | --- | --- |
-| ![BY](https://mirrors.creativecommons.org/presskit/icons/by.svg) | **BY（署名）** | Attribution | 使用作品时必须注明原作者 |
-| ![SA](https://mirrors.creativecommons.org/presskit/icons/sa.svg) | **SA（相同方式共享）** | ShareAlike | 分享改编作品时须采用相同或兼容的许可协议 |
-| ![NC](https://mirrors.creativecommons.org/presskit/icons/nc.svg) | **NC（非商业性使用）** | NonCommercial | 未经授权不得用于商业目的 |
-| ![ND](https://mirrors.creativecommons.org/presskit/icons/nd.svg) | **ND（禁止演绎）** | NoDerivatives | 未经授权不得公开分享改编作品 |
+| <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY" width="24" height="24" loading="lazy"> | **BY（署名）** | Attribution | 使用作品时必须注明原作者 |
+| <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="SA" width="24" height="24" loading="lazy"> | **SA（相同方式共享）** | ShareAlike | 分享改编作品时须采用相同或兼容的许可协议 |
+| <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="NC" width="24" height="24" loading="lazy"> | **NC（非商业性使用）** | NonCommercial | 未经授权不得用于商业目的 |
+| <img src="https://mirrors.creativecommons.org/presskit/icons/nd.svg" alt="ND" width="24" height="24" loading="lazy"> | **ND（禁止演绎）** | NoDerivatives | 未经授权不得公开分享改编作品 |
 
 通过不同的组合，形成了六种常见的许可协议。[Creative Commons](https://creativecommons.org/cc-licenses/?utm_source=chatgpt.com)
 | CC BY | CC BY-SA | CC BY-NC |
 | :---: | :---: | :---: |
-| [![CC BY](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/) | [![CC BY-SA](https://licensebuttons.net/l/by-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-sa/4.0/) | [![CC BY-NC](https://licensebuttons.net/l/by-nc/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc/4.0/) |
+| [<img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="CC BY" loading="lazy">](https://creativecommons.org/licenses/by/4.0/) | [<img src="https://licensebuttons.net/l/by-sa/4.0/88x31.png" alt="CC BY-SA" loading="lazy">](https://creativecommons.org/licenses/by-sa/4.0/) | [<img src="https://licensebuttons.net/l/by-nc/4.0/88x31.png" alt="CC BY-NC" loading="lazy">](https://creativecommons.org/licenses/by-nc/4.0/) |
 | **CC BY-ND** | **CC BY-NC-SA** | **CC BY-NC-ND** |
-| [![CC BY-ND](https://licensebuttons.net/l/by-nd/4.0/88x31.png)](https://creativecommons.org/licenses/by-nd/4.0/) | [![CC BY-NC-SA](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [![CC BY-NC-ND](https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png)](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
+| [<img src="https://licensebuttons.net/l/by-nd/4.0/88x31.png" alt="CC BY-ND" loading="lazy">](https://creativecommons.org/licenses/by-nd/4.0/) | [<img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="CC BY-NC-SA" loading="lazy">](https://creativecommons.org/licenses/by-nc-sa/4.0/) | [<img src="https://licensebuttons.net/l/by-nc-nd/4.0/88x31.png" alt="CC BY-NC-ND" loading="lazy">](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
 
 除此之外，我们在学术论文投稿平台（如 arXiv）上还经常能够看到以下两种标识。
 
 | 协议标识 | 协议名称 | 说明 |
 | :---: | --- | --- |
-| [![CC0](https://licensebuttons.net/p/zero/1.0/80x15.png)](https://creativecommons.org/publicdomain/zero/1.0/) | CC0（No Rights Reserved） | 作者在法律允许的范围内尽可能放弃著作权及相关权利，允许他人自由使用、修改和商用，无须署名 |
-| [![arXiv](https://img.shields.io/badge/arXiv-License-black?style=flat-square&logo=arxiv&logoColor=white)](https://info.arxiv.org/help/license/index.html) | arXiv 永久非独占许可 | 作者保留著作权，同时授予 arXiv 永久、非独占的传播权，并未因此授予公众自由修改和再分发的权利 |
+| [<img src="https://licensebuttons.net/p/zero/1.0/80x15.png" alt="CC0" loading="lazy">](https://creativecommons.org/publicdomain/zero/1.0/) | CC0（No Rights Reserved） | 作者在法律允许的范围内尽可能放弃著作权及相关权利，允许他人自由使用、修改和商用，无须署名 |
+| [<img src="https://img.shields.io/badge/arXiv-License-black?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv" loading="lazy">](https://info.arxiv.org/help/license/index.html) | arXiv 永久非独占许可 | 作者保留著作权，同时授予 arXiv 永久、非独占的传播权，并未因此授予公众自由修改和再分发的权利 |
 
 其中，CC0 是一种公共领域贡献工具，而 arXiv 永久非独占许可则是平台特有的授权方式，两者均不属于上述六种标准 CC 许可协议。
 
