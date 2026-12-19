@@ -79,12 +79,15 @@ async function loadContributionStats(repo: 'pytorch/pytorch' | 'vllm-project/vll
   const isPyTorch = repo === 'pytorch/pytorch'
   const filters = [
     { label: 'Issues', query: 'is:issue', path: 'issues' },
-    ...(isPyTorch ? [{
+    {
       label: 'Accepted Issues',
-      query: 'is:issue label:actionable',
+      // PyTorch marks maintainer-accepted issues with `actionable`; vLLM uses `help wanted`.
+      query: isPyTorch ? 'is:issue label:actionable' : 'is:issue label:"help wanted"',
       path: 'issues',
-      title: 'Issues accepted by maintainers (labeled actionable)'
-    }] : []),
+      title: isPyTorch
+        ? 'Issues accepted by maintainers (labeled actionable)'
+        : 'Issues accepted by maintainers (labeled help wanted)'
+    },
     { label: 'Submitted PRs', query: 'is:pr', path: 'pulls' },
     { label: 'Approved PRs', query: 'is:pr is:open review:approved', path: 'pulls' },
     // PyTorch's merge bot lands the commit on main, closes the PR and labels it Merged.
