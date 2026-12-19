@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
@@ -19,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event.repository.private
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,16 +40,31 @@ jobs:
         env:
           DEPLOY_TARGET: github-pages
           WALINE_SERVER_URL: ${{ vars.WALINE_SERVER_URL }}
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish static files to chamione.github.io
+        env:
+          PAGES_DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+        run: |
+          : "${PAGES_DEPLOY_KEY:?Configure the Pages deploy key in the private repository}"
+          umask 077
+          key_file=$(mktemp)
+          trap 'rm -f "$key_file"' EXIT
+          printf '%s\n' "$PAGES_DEPLOY_KEY" > "$key_file"
+          export GIT_SSH_COMMAND="ssh -i $key_file -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+
+          test -s dist/index.html
+          publish_dir=$(mktemp -d)
+          git -C "$publish_dir" init -b gh-pages
+          git -C "$publish_dir" remote add origin git@github.com:chamione/chamione.github.io.git
+          published_branch=$(git -C "$publish_dir" ls-remote origin refs/heads/gh-pages)
+          if [ -n "$published_branch" ]; then
+            git -C "$publish_dir" fetch origin refs/heads/gh-pages
+            git -C "$publish_dir" reset --mixed FETCH_HEAD
+          fi
+          cp -a dist/. "$publish_dir/"
+          touch "$publish_dir/.nojekyll"
+          git -C "$publish_dir" add --all --force
+          if git -C "$publish_dir" diff --cached --quiet; then
+            exit 0
+          fi
+          git -C "$publish_dir" -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Deploy static site"
+          git -C "$publish_dir" push origin HEAD:refs/heads/gh-pages
