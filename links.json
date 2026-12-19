@@ -1,0 +1,69 @@
+{
+  "friends": [
+    {
+      "id_name": "cf-links",
+      "desc": "Common links included in circle friends",
+      "link_list": [
+        {
+          "name": "Arthals' ink",
+          "intro": "所见高山远木，阔云流风；所幸岁月盈余，了无拘束",
+          "link": "https://arthals.ink/",
+          "avatar": "/avatars/arthals.webp"
+        },
+        {
+          "name": "CWorld Site",
+          "intro": "求知若愚，虚怀若谷",
+          "link": "https://cworld0.com/",
+          "avatar": "https://gravatar.loli.net/avatar/1ffe42aa45a6b1444a786b1f32dfa8aa?s=200"
+        },
+        {
+          "name": "TonyCrane",
+          "intro": "鹤翔万里的个人主页",
+          "link": "https://tonycrane.cc/",
+          "avatar": "https://github.com/TonyCrane.png?size=160"
+        },
+        {
+          "name": "lvy-neko",
+          "intro": "lvyovo 的个人 Wiki",
+          "link": "https://lvyovo-wiki.tech/",
+          "avatar": "https://lvyovo-wiki.tech/favicon.png"
+        },
+        {
+          "name": "钟鼓楼",
+          "intro": "Can you hear me?",
+          "link": "https://thysrael.github.io/",
+          "avatar": "https://thysrael.github.io/images/favicon-32x32-wall.png"
+        }
+      ]
+    },
+    {
+      "id_name": "inactive-links",
+      "desc": "Inactive or rule-breaking friends",
+      "link_list": []
+    },
+    {
+      "id_name": "special-links",
+      "desc": "Other special links",
+      "link_list": [
+        {
+          "name": "Astro",
+          "intro": "The web framework for content-driven websites",
+          "link": "https://astro.build/",
+          "avatar": "https://avatars.githubusercontent.com/u/44914786?s=200&v=4"
+        }
+      ]
+    },
+    {
+      "id_name": "learning-links",
+      "desc": "Learning Links",
+      "link_list": [
+        {
+          "name": "jingyaogong",
+          "intro": "MiniMind：从零开始训练语言模型",
+          "link": "https://github.com/jingyaogong",
+          "avatar": "https://github.com/jingyaogong.png?size=160"
+        }
+      ]
+    }
+  ]
+}

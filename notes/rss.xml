@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet href="/scripts/pretty-feed-v3.xsl" type="text/xsl"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:h="http://www.w3.org/TR/html4/"><channel><title>Chamiones site</title><description>Stay hungry, stay foolish</description><link>https://chamione.github.io</link><item><title>笔记模板</title><link>https://chamione.github.io/notes/others/note-template</link><guid isPermaLink="true">https://chamione.github.io/notes/others/note-template</guid><description>一份可复制的 Notes 笔记模板。</description><content:encoded>&lt;p&gt;复制本文件到对应主题目录，修改文件名和标题，再替换下面的示例内容。&lt;/p&gt;
+&lt;h2&gt;主题概述&lt;/h2&gt;
+&lt;p&gt;用几句话概括这篇笔记记录的问题或知识点。&lt;/p&gt;
+&lt;h2&gt;要点&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;记录关键概念、步骤或结论。&lt;/li&gt;
+&lt;li&gt;如果有容易混淆的地方，可以补上例子。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;参考资料&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;添加原始文档、论文或其他资料的链接。&lt;/li&gt;
+&lt;/ul&gt;</content:encoded></item></channel></rss>
