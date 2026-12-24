@@ -9,7 +9,8 @@ interface Props {
   categories?: string[]
   latestFirst?: boolean
   showRangeControls?: boolean
-  limitToOneYear?: boolean
+  disabledRanges?: string[]
+  disabledRangeTitle?: string
   showKey?: boolean
   emptyDailyDetails?: string
   dailyDetails?: (date: string) => string
@@ -24,15 +25,17 @@ const {
   categories = ['draft', 'publish', 'update'],
   latestFirst = false,
   showRangeControls = false,
+  disabledRanges = [],
+  disabledRangeTitle,
   showKey = true,
   emptyDailyDetails,
   dailyDetails
 } = Astro.props
 const today = dateKey(Date.now())
 const end = Date.parse(today)
-const ranges = calendarRanges(end).slice(Astro.props.limitToOneYear ? 1 : 0)
+const ranges = calendarRanges(end)
 const start = ranges[0].start
-const initial = ranges.find(range => range.label === '1Y')!
+const initial = ranges[1]
 const counts = new Map<string, Map<string, number>>()
 
 for (const { date, type, count = 1 } of activity) {
@@ -80,7 +83,7 @@ const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDe
 const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary(range)]))
 ---
 
-<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-limit-year={Astro.props.limitToOneYear || undefined} data-through={today} data-empty-label={emptyLabel} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
+<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-through={today} data-empty-label={emptyLabel} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
   <div class='mb-3 flex flex-wrap items-baseline justify-between gap-2'>
     <div class='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
       <h2 {id} class='font-medium'>{title}</h2>
@@ -93,6 +96,8 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
         <button
           type='button'
           aria-pressed={range.label === initial.label ? 'true' : 'false'}
+          aria-disabled={disabledRanges.includes(range.label) ? 'true' : undefined}
+          title={disabledRanges.includes(range.label) ? disabledRangeTitle : undefined}
           data-range-start={range.start}
           data-range-weeks={range.weeks}
         >{range.label}</button>
@@ -127,7 +132,7 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
   function refreshCalendars() {
     const today = dateKey(Date.now())
     const end = Date.parse(today)
-    const allRanges = calendarRanges(end)
+    const ranges = calendarRanges(end)
     for (const member of document.querySelectorAll<HTMLElement>('[data-activity-heatmap]')) {
       const through = member.dataset.through
       if (!through || through >= today) continue
@@ -139,8 +144,7 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
         [cell.title.slice(0, 10), cell] as const))
       const group = member.closest('[data-heatmap-group]') ?? member
       const active = group.querySelector('[aria-pressed="true"]')?.textContent?.trim() ?? '1Y'
-      const ranges = member.hasAttribute('data-limit-year') ? allRanges.slice(1) : allRanges
-      const selected = ranges.find(range => range.label === active) ?? allRanges[1]
+      const selected = ranges.find(range => range.label === active) ?? ranges[1]
       const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
       const fragment = document.createDocumentFragment()
       const totals = new Map<number, number>()
@@ -195,7 +199,7 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
     if (!(event.target instanceof Element)) return
     const button = event.target.closest<HTMLButtonElement>('button[data-range-start]')
     const heatmap = button?.closest<HTMLElement>('[data-activity-heatmap]')
-    if (!button || !heatmap || button.getAttribute('aria-pressed') === 'true') return
+    if (!button || !heatmap || button.getAttribute('aria-pressed') === 'true' || button.getAttribute('aria-disabled') === 'true') return
 
     const start = Number(button.dataset.rangeStart)
     const group = heatmap.closest('[data-heatmap-group]')
@@ -234,6 +238,11 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
     color: hsl(var(--muted-foreground));
   }
   .range-switcher button:hover { background: hsl(var(--muted)); }
+  .range-switcher button[aria-disabled='true'] {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+  .range-switcher button[aria-disabled='true']:hover { background: transparent; }
   .range-switcher button[aria-pressed='true'] {
     background: hsl(var(--foreground));
     color: hsl(var(--background));

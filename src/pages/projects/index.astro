@@ -127,7 +127,7 @@ const huggingFace = liveHuggingFace ?? (huggingFaceSnapshot.dates as string[]).m
   <div class='not-prose'>
     {github ? <PublicationHeatmap id='github-activity' title='GitHub activity' profileUrl='https://github.com/chamione' activity={github} categories={['contributions']} latestFirst showRangeControls />
       : <p>GitHub activity is unavailable. <a href='https://github.com/chamione'>View Chamione on GitHub</a></p>}
-    {gitlab ? <PublicationHeatmap id='gitlab-activity' title='GitLab activity' profileUrl={`https://gitlab.com/${username}`} activity={gitlab} categories={['contributions']} latestFirst showRangeControls limitToOneYear />
+    {gitlab ? <PublicationHeatmap id='gitlab-activity' title='GitLab activity' profileUrl={`https://gitlab.com/${username}`} activity={gitlab} categories={['contributions']} latestFirst showRangeControls disabledRanges={['3Y']} disabledRangeTitle='GitLab 公开日历仅提供最近约一年的数据' />
       : <p>GitLab activity is unavailable. <a href={`https://gitlab.com/${username}`}>View Chamione on GitLab</a></p>}
     <PublicationHeatmap profileUrl={huggingFaceProfile} status={liveHuggingFace ? undefined : `Snapshot ${huggingFaceSnapshot.checkedAt.slice(0, 10)}`} id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst showRangeControls />
   </div>
