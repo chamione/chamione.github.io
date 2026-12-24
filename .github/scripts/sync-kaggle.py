@@ -58,7 +58,7 @@ def main() -> None:
                         daily[date.astimezone(beijing).date().isoformat()] += 1
 
     snapshot = {"synced": True, "days": dict(sorted(daily.items()))}
-    Path("src/content/kaggle-activity.json").write_text(json.dumps(snapshot) + "\n", encoding="utf-8")
+    Path("src/data/kaggle-activity.json").write_text(json.dumps(snapshot) + "\n", encoding="utf-8")
     print(f"Kaggle sync complete: {competitions} competitions, {sum(daily.values())} submissions, {len(daily)} active days.")
 
 

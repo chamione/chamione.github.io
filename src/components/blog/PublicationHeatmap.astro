@@ -1,5 +1,5 @@
 ---
-import { calendarRanges, dateKey, day } from '../../utils/heatmap-calendar'
+import { calendarRanges, dateKey, day, defaultRangeLabel } from '../../utils/heatmap-calendar'
 interface Props {
   activity: { date: string; type: string; count?: number }[]
   status?: string
@@ -32,10 +32,11 @@ const {
   dailyDetails
 } = Astro.props
 const today = dateKey(Date.now())
+const updated = today
 const end = Date.parse(today)
 const ranges = calendarRanges(end)
 const start = ranges[0].start
-const initial = ranges[1]
+const initial = ranges.find(range => range.label === defaultRangeLabel) ?? ranges[1]
 const counts = new Map<string, Map<string, number>>()
 
 for (const { date, type, count = 1 } of activity) {
@@ -77,13 +78,13 @@ const weeks = Array.from({ length: ranges[0].weeks }, (_, index) => {
 const summary = ({ start }: { start: number }) => {
   if (categories.length === 0) return 'Activity data unavailable'
   const total = days.slice((start - ranges[0].start) / day).reduce((sum, item) => sum + item.count, 0)
-  return `${total} activities${showKey ? ` · ${new Date(start).toISOString().slice(0, 10)} – ${today}` : ''}`
+  return `${total} activities${showKey ? ` · ${new Date(start).toISOString().slice(0, 10)} – ${today}` : ''} · Updated ${updated}`
 }
 const emptyLabel = [...categories.map(category => `0 ${category}`), emptyDailyDetails].filter(Boolean).join(' · ') || 'Activity data unavailable'
 const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary(range)]))
 ---
 
-<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-through={today} data-empty-label={emptyLabel} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
+<section class='mb-8 min-w-0' aria-labelledby={id} data-activity-heatmap data-through={today} data-updated={updated} data-empty-label={emptyLabel} data-show-dates={String(showKey)} data-available={String(categories.length > 0)} data-range-summaries={JSON.stringify(summaries)}>
   <div class='mb-3 flex flex-wrap items-baseline justify-between gap-2'>
     <div class='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
       <h2 {id} class='font-medium'>{title}</h2>
@@ -127,7 +128,7 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
 </section>
 
 <script>
-  import { calendarRanges, dateKey, day } from '../../utils/heatmap-calendar'
+  import { calendarRanges, dateKey, day, defaultRangeLabel } from '../../utils/heatmap-calendar'
 
   function refreshCalendars() {
     const today = dateKey(Date.now())
@@ -143,8 +144,8 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
       const cells = new Map(Array.from(chart.querySelectorAll<HTMLElement>('.cell'), cell =>
         [cell.title.slice(0, 10), cell] as const))
       const group = member.closest('[data-heatmap-group]') ?? member
-      const active = group.querySelector('[aria-pressed="true"]')?.textContent?.trim() ?? '1Y'
-      const selected = ranges.find(range => range.label === active) ?? ranges[1]
+      const active = group.querySelector('[aria-pressed="true"]')?.textContent?.trim() ?? defaultRangeLabel
+      const selected = ranges.find(range => range.label === active) ?? ranges.find(range => range.label === defaultRangeLabel) ?? ranges[1]
       const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
       const fragment = document.createDocumentFragment()
       const totals = new Map<number, number>()
@@ -178,9 +179,10 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
       }
       chart.replaceChildren(fragment)
       chart.style.setProperty('--weeks', String(selected.weeks))
+      const updated = member.dataset.updated ?? today
       const summaries = Object.fromEntries(ranges.map(range => [range.start,
         member.dataset.available === 'false' ? 'Activity data unavailable' :
-          `${total - totals.get(range.start)!} activities${member.dataset.showDates === 'true' ? ` · ${dateKey(range.start)} – ${today}` : ''}`
+          `${total - totals.get(range.start)!} activities${member.dataset.showDates === 'true' ? ` · ${dateKey(range.start)} – ${today}` : ''} · Updated ${updated}`
       ]))
       member.dataset.rangeSummaries = JSON.stringify(summaries)
       member.querySelector('[data-activity-summary]')!.textContent = summaries[selected.start]
@@ -240,7 +242,6 @@ const summaries = Object.fromEntries(ranges.map((range) => [range.start, summary
   .range-switcher button:hover { background: hsl(var(--muted)); }
   .range-switcher button[aria-disabled='true'] {
     opacity: .45;
-    cursor: not-allowed;
   }
   .range-switcher button[aria-disabled='true']:hover { background: transparent; }
   .range-switcher button[aria-pressed='true'] {

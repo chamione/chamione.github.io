@@ -1,0 +1,127 @@
+---
+import type { ExternalContribution } from '@/lib/activity/types'
+import { groupContributions } from '@/lib/activity/contributions'
+
+interface Props {
+  contributions: ExternalContribution[]
+}
+
+const { contributions } = Astro.props
+const groups = groupContributions(contributions)
+const statusText: Record<ExternalContribution['state'], string> = {
+  open: 'Open',
+  closed: 'Closed',
+  merged: 'Merged',
+  draft: 'Draft'
+}
+---
+
+<div class='repo-list' data-contribution-list>
+  {groups.map(({ repository, items, issues, prs }) => (
+    <article class='repo-card overflow-hidden rounded-xl border' data-repository={repository}>
+      <h4 class='flex items-center justify-between gap-2 border-b bg-muted px-3 py-2 text-sm font-medium'>
+        <a
+          class='min-w-0 truncate text-foreground no-underline hover:underline'
+          href={`https://github.com/${repository}`}
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          {repository}
+        </a>
+        <span class='shrink-0 text-xs font-normal text-muted-foreground'>
+          {issues > 0 && `${issues} issue${issues === 1 ? '' : 's'}`}
+          {issues > 0 && prs > 0 && ' · '}
+          {prs > 0 && `${prs} PR${prs === 1 ? '' : 's'}`}
+        </span>
+      </h4>
+      <ul class='contribution-list'>
+        {items.map((item) => (
+          <li class='flex items-start gap-2 px-3 py-1.5' data-contribution-state={item.state}>
+            <span class='kind-badge'>{item.kind === 'pr' ? 'PR' : 'Issue'}</span>
+            <a
+              class='contribution-link min-w-0 flex-1 text-sm leading-snug text-foreground no-underline hover:underline'
+              href={item.url}
+              title={`Created ${item.createdAt.slice(0, 10)}`}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              {`#${item.number} ${item.title}`}
+            </a>
+            <span class={`status-badge status-${item.state}`}>{statusText[item.state]}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  ))}
+</div>
+
+<style>
+  .repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .contribution-list > li + li {
+    border-top: 1px solid hsl(var(--border));
+  }
+  .contribution-link {
+    overflow-wrap: anywhere;
+  }
+  .kind-badge {
+    flex: none;
+    min-width: 2.6rem;
+    margin-top: 0.125rem;
+    padding: 0 0.35rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 999px;
+    text-align: center;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .status-badge {
+    flex: none;
+    margin-top: 0.125rem;
+    padding: 0 0.4rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1rem;
+  }
+  .status-open {
+    color: #1a7f37;
+    background: rgb(26 127 55 / 10%);
+    border-color: rgb(26 127 55 / 25%);
+  }
+  .status-merged {
+    color: #8250df;
+    background: rgb(130 80 223 / 10%);
+    border-color: rgb(130 80 223 / 25%);
+  }
+  .status-closed {
+    color: #cf222e;
+    background: rgb(207 34 46 / 10%);
+    border-color: rgb(207 34 46 / 25%);
+  }
+  .status-draft {
+    color: hsl(var(--muted-foreground));
+    background: hsl(var(--muted));
+    border-color: hsl(var(--border));
+  }
+  :global(.dark) .status-open {
+    color: #56d364;
+    background: rgb(63 185 80 / 12%);
+    border-color: rgb(63 185 80 / 30%);
+  }
+  :global(.dark) .status-merged {
+    color: #bc8cff;
+    background: rgb(163 113 247 / 12%);
+    border-color: rgb(163 113 247 / 30%);
+  }
+  :global(.dark) .status-closed {
+    color: #ff7b72;
+    background: rgb(248 81 73 / 12%);
+    border-color: rgb(248 81 73 / 30%);
+  }
+</style>

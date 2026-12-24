@@ -1,6 +1,7 @@
 export const day = 86_400_000
 export const dateKey = (timestamp: number) => new Date(timestamp + 8 * 3_600_000).toISOString().slice(0, 10)
 const rangeOptions = [['3Y', 36], ['1Y', 12], ['6M', 6], ['3M', 3], ['1M', 1]] as const
+export const defaultRangeLabel = '6M'
 export const calendarRanges = (end: number) => rangeOptions.map(([label, months]) => {
   const cutoff = new Date(end)
   cutoff.setUTCDate(1)

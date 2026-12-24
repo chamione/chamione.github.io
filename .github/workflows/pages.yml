@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # 16:00 UTC is midnight in Beijing (UTC+8).
-    - cron: '0 16 * * *'
+    # 16:00 UTC on Sunday is Monday midnight in Beijing (UTC+8).
+    # Rebuild weekly to refresh activity heatmaps.
+    - cron: '0 16 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: python .github/scripts/sync-kaggle.py
-      - run: cp src/content/kaggle-activity.json public/kaggle-activity.json
+      - run: cp src/data/kaggle-activity.json public/kaggle-activity.json
       - run: bun run astro build
         env:
           DEPLOY_TARGET: github-pages

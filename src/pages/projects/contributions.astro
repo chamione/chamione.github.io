@@ -1,0 +1,59 @@
+---
+import ContributionList from '@/components/projects/ContributionList.astro'
+import PageLayout from '@/layouts/CommonPage.astro'
+import { externalContributionsSearch, loadExternalContributions } from '@/lib/activity/github'
+import { countContributions, groupContributions } from '@/lib/activity/contributions'
+
+export const prerender = true
+
+const contributions = await loadExternalContributions()
+const groups = contributions ? groupContributions(contributions) : []
+const { issues: issueCount, prs: prCount } = contributions ? countContributions(contributions) : { issues: 0, prs: 0 }
+---
+
+<PageLayout title='Contributions' back='/projects'>
+  <div class='not-prose' data-contribution-details>
+    {
+      contributions === null ? (
+        <p class='flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-xl border border-dashed px-4 py-3 text-sm text-muted-foreground'>
+          <span>External contributions couldn't be loaded right now.</span>
+          <a
+            class='text-xs underline underline-offset-2 hover:text-foreground'
+            href={externalContributionsSearch}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            Search Chamione's contributions on GitHub →
+          </a>
+        </p>
+      ) : contributions.length === 0 ? (
+        <p class='flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-xl border border-dashed px-4 py-3 text-sm text-muted-foreground'>
+          <span>No issues or pull requests in other repositories.</span>
+        </p>
+      ) : (
+        <>
+          <div class='mb-4 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground'>
+            <span>
+              <strong class='font-medium text-foreground'>{issueCount}</strong> issues
+            </span>
+            <span aria-hidden='true'>·</span>
+            <span>
+              <strong class='font-medium text-foreground'>{prCount}</strong> pull requests
+            </span>
+            <span aria-hidden='true'>·</span>
+            <span>{groups.length} repositories</span>
+            <a
+              class='ms-auto text-xs underline'
+              href={externalContributionsSearch}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              Search on GitHub
+            </a>
+          </div>
+          <ContributionList {contributions} />
+        </>
+      )
+    }
+  </div>
+</PageLayout>

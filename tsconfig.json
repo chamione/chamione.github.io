@@ -18,11 +18,8 @@
       "@/public/*": ["./public/*"],
       "@/components/*": ["./src/components/*"],
       "@/layouts/*": ["./src/layouts/*"],
-      "@/utils": ["./src/utils/index.ts"],
-      "@/utils/*": ["./src/utils/*"],
+      "@/lib/*": ["./src/lib/*"],
       "@/plugins/*": ["./src/plugins/*"],
-      "@/pages/*": ["./src/pages/*"],
-      "@/types": ["./src/types/index.ts"],
       "@/site-config": ["./src/site.config.ts"]
     }
     // https://docs.astro.build/en/guides/typescript/#typescript-editor-plugin

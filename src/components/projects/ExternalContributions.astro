@@ -1,0 +1,60 @@
+---
+import type { ExternalContribution } from '@/lib/activity/types'
+import { countContributions, groupContributions } from '@/lib/activity/contributions'
+import { externalContributionsSearch } from '@/lib/activity/github'
+
+interface Props {
+  contributions: ExternalContribution[] | null
+}
+
+const { contributions } = Astro.props
+const groups = contributions ? groupContributions(contributions) : []
+const { issues: issueCount, prs: prCount } = contributions ? countContributions(contributions) : { issues: 0, prs: 0 }
+const messageClass =
+  'flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 rounded-xl border border-dashed px-4 py-3 text-sm text-muted-foreground'
+const linkClass = 'text-xs underline underline-offset-2 hover:text-foreground'
+---
+
+{
+  contributions === null ? (
+    <div class='not-prose mt-4' data-external-contributions>
+      <p class={messageClass}>
+        <span>External contributions couldn't be loaded right now.</span>
+        <a
+          class={linkClass}
+          href={externalContributionsSearch}
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          Search Chamione's contributions on GitHub →
+        </a>
+      </p>
+    </div>
+  ) : contributions.length === 0 ? (
+    <div class='not-prose mt-4' data-external-contributions>
+      <p class={messageClass}>
+        <span>No issues or pull requests in other repositories.</span>
+      </p>
+    </div>
+  ) : (
+    <div class='not-prose mt-4' data-external-contributions>
+      <div class='flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground'>
+        <span>
+          <strong class='font-medium text-foreground'>{issueCount}</strong> issues
+        </span>
+        <span aria-hidden='true'>·</span>
+        <span>
+          <strong class='font-medium text-foreground'>{prCount}</strong> pull requests
+        </span>
+        <span aria-hidden='true'>·</span>
+        <span>{groups.length} repositories</span>
+        <a
+          class='ms-auto text-xs underline'
+          href='/projects/contributions'
+        >
+          Details →
+        </a>
+      </div>
+    </div>
+  )
+}

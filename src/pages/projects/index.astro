@@ -1,142 +1,35 @@
 ---
 import ProjectSection from '@/components/projects/ProjectSection.astro'
-import PageLayout from '@/layouts/CommonPage.astro'
-
+import ExternalContributions from '@/components/projects/ExternalContributions.astro'
 import PublicationHeatmap from '@/components/blog/PublicationHeatmap.astro'
+import PageLayout from '@/layouts/CommonPage.astro'
+import { githubProfile, gitlabProfile, huggingFaceProfile } from '@/lib/activity/profile'
+import { loadContributionStats, loadExternalContributions, loadGitHubActivity } from '@/lib/activity/github'
+import { loadGitLabActivity } from '@/lib/activity/gitlab'
+import { huggingFaceFallback, huggingFaceSnapshotDate, loadHuggingFaceActivity } from '@/lib/activity/huggingface'
 
-import huggingFaceSnapshot from '../../content/huggingface-activity.json'
-
-const username = 'chamione'
-const huggingFaceProfile = `https://huggingface.co/${username}`
-
-async function loadGitHubActivity() {
-  try {
-    const response = await fetch('https://github-contributions-api.jogruber.de/v4/chamione', {
-      signal: AbortSignal.timeout(10000)
-    })
-    if (!response.ok) return null
-    const { contributions } = await response.json()
-    if (!Array.isArray(contributions) || !contributions.length) return null
-    return contributions.map(({ date, count }) => ({ date, count, type: 'contributions' }))
-  } catch {
-    return null
-  }
-}
-
-async function loadGitLabActivity() {
-  try {
-    const response = await fetch(`https://gitlab.com/users/${username}/calendar.json`, {
-      signal: AbortSignal.timeout(10000)
-    })
-    if (!response.ok) return null
-    const calendar: unknown = await response.json()
-    if (!calendar || typeof calendar !== 'object' || Array.isArray(calendar)) return null
-
-    // GitLab omits inactive days, so an empty object is a valid calendar.
-    const activity = []
-    for (const [date, count] of Object.entries(calendar)) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date
-        || !Number.isSafeInteger(count) || count < 0) return null
-      activity.push({ date, count, type: 'contributions' })
-    }
-    return activity
-  } catch {
-    return null
-  }
-}
-
-async function loadHuggingFaceActivity() {
-  try {
-    const signal = AbortSignal.timeout(3000)
-    const repositories = await Promise.all(['models', 'datasets', 'spaces'].map(async (kind) => {
-      let url: URL | null = new URL(`https://huggingface.co/api/${kind}`)
-      url.searchParams.set('author', username)
-      url.searchParams.append('expand[]', 'createdAt')
-      const entries: { createdAt?: string }[] = []
-      while (url) {
-        const response: Response = await fetch(url, { signal })
-        if (!response.ok) throw new Error('Hugging Face activity unavailable')
-        const page = await response.json()
-        if (!Array.isArray(page)) throw new Error('Invalid Hugging Face repository list')
-        entries.push(...page)
-        const next = response.headers.get('link')?.match(/<([^>]+)>;\s*rel="next"/)?.[1]
-        const nextUrl: URL | null = next ? new URL(next, url) : null
-        url = nextUrl?.origin === 'https://huggingface.co' ? nextUrl : null
-      }
-      return entries
-    }))
-    return repositories.flat().flatMap(({ createdAt }) =>
-      createdAt && Number.isFinite(Date.parse(createdAt))
-        ? [{ date: createdAt, type: 'Hugging Face' }]
-        : []
-    )
-  } catch {
-    return null
-  }
-}
-
-async function loadContributionStats(repo: 'pytorch/pytorch' | 'vllm-project/vllm') {
-  const isPyTorch = repo === 'pytorch/pytorch'
-  const filters = [
-    { label: 'Issues', query: 'is:issue', path: 'issues' },
-    {
-      label: 'Accepted Issues',
-      // PyTorch marks maintainer-accepted issues with `actionable`; vLLM uses `help wanted`.
-      query: isPyTorch ? 'is:issue label:actionable' : 'is:issue label:"help wanted"',
-      path: 'issues',
-      title: isPyTorch
-        ? 'Issues accepted by maintainers (labeled actionable)'
-        : 'Issues accepted by maintainers (labeled help wanted)'
-    },
-    { label: 'Submitted PRs', query: 'is:pr', path: 'pulls' },
-    { label: 'Approved PRs', query: 'is:pr is:open review:approved', path: 'pulls' },
-    // PyTorch's merge bot lands the commit on main, closes the PR and labels it Merged.
-    { label: 'Merged PRs', query: isPyTorch ? 'is:pr is:closed label:Merged' : 'is:pr is:merged', path: 'pulls' }
-  ]
-  return Promise.all(filters.map(async ({ label, query, path, title }) => {
-    const search = new URLSearchParams({ q: `repo:${repo} author:${username} ${query}` })
-    const href = `https://github.com/${repo}/${path}?${search}`
-    try {
-      const response = await fetch(`https://api.github.com/search/issues?${search}&per_page=1`, {
-        signal: AbortSignal.timeout(8000)
-      })
-      if (response.ok) {
-        const result = await response.json()
-        if (!result.incomplete_results && Number.isSafeInteger(result.total_count)) {
-          return { label, href, title, count: result.total_count as number }
-        }
-      }
-    } catch {
-      // Keep the link available when GitHub search is unreachable.
-    }
-    return { label, href, title, count: null }
-  }))
-}
-
-const [github, gitlab, liveHuggingFace, pytorchStats, vllmStats] = await Promise.all([
+const [github, gitlab, liveHuggingFace, pytorchStats, vllmStats, externalContributions] = await Promise.all([
   loadGitHubActivity(), loadGitLabActivity(), loadHuggingFaceActivity(),
-  loadContributionStats('pytorch/pytorch'), loadContributionStats('vllm-project/vllm')
+  loadContributionStats('pytorch/pytorch'), loadContributionStats('vllm-project/vllm'),
+  loadExternalContributions()
 ])
-const huggingFace = liveHuggingFace ?? (huggingFaceSnapshot.dates as string[]).map((date) => ({
-  date,
-  type: 'Hugging Face'
-}))
+const huggingFace = liveHuggingFace ?? huggingFaceFallback
 ---
 
 <PageLayout title='Projects'>
   <div class='not-prose'>
-    {github ? <PublicationHeatmap id='github-activity' title='GitHub activity' profileUrl='https://github.com/chamione' activity={github} categories={['contributions']} latestFirst showRangeControls />
-      : <p>GitHub activity is unavailable. <a href='https://github.com/chamione'>View Chamione on GitHub</a></p>}
-    {gitlab ? <PublicationHeatmap id='gitlab-activity' title='GitLab activity' profileUrl={`https://gitlab.com/${username}`} activity={gitlab} categories={['contributions']} latestFirst showRangeControls disabledRanges={['3Y']} disabledRangeTitle='GitLab 公开日历仅提供最近约一年的数据' />
-      : <p>GitLab activity is unavailable. <a href={`https://gitlab.com/${username}`}>View Chamione on GitLab</a></p>}
-    <PublicationHeatmap profileUrl={huggingFaceProfile} status={liveHuggingFace ? undefined : `Snapshot ${huggingFaceSnapshot.checkedAt.slice(0, 10)}`} id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst showRangeControls />
+    {github ? <PublicationHeatmap id='github-activity' title='GitHub activity' profileUrl={githubProfile} activity={github} categories={['contributions']} latestFirst showRangeControls />
+      : <p>GitHub activity is unavailable. <a href={githubProfile}>View Chamione on GitHub</a></p>}
+    {gitlab ? <PublicationHeatmap id='gitlab-activity' title='GitLab activity' profileUrl={gitlabProfile} activity={gitlab} categories={['contributions']} latestFirst showRangeControls disabledRanges={['3Y']} disabledRangeTitle='GitLab 公开日历仅提供最近约一年的数据' />
+      : <p>GitLab activity is unavailable. <a href={gitlabProfile}>View Chamione on GitLab</a></p>}
+    <PublicationHeatmap profileUrl={huggingFaceProfile} status={liveHuggingFace ? undefined : `Snapshot ${huggingFaceSnapshotDate}`} id='huggingface-activity' title='Hugging Face' activity={huggingFace} categories={['Hugging Face']} latestFirst showRangeControls />
   </div>
   <h2 id='contributes'>Contributes</h2>
   <ProjectSection projects={[{
     name: 'PyTorch',
     description: 'My fork of PyTorch, a framework for GPU-accelerated tensors and neural networks.',
     links: [
-      { type: 'github', href: 'https://github.com/chamione/pytorch' },
+      { type: 'github', href: `${githubProfile}/pytorch` },
       { type: 'site', href: 'https://pytorch.org/' }
     ],
     activity: pytorchStats
@@ -144,9 +37,10 @@ const huggingFace = liveHuggingFace ?? (huggingFaceSnapshot.dates as string[]).m
     name: 'vLLM',
     description: 'My fork of vLLM, a library for large language model inference and serving.',
     links: [
-      { type: 'github', href: `https://github.com/${username}/vllm` },
+      { type: 'github', href: `${githubProfile}/vllm` },
       { type: 'site', href: 'https://vllm.ai/' }
     ],
     activity: vllmStats
   }]} />
+  <ExternalContributions contributions={externalContributions} />
 </PageLayout>
