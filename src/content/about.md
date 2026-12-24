@@ -134,12 +134,12 @@ gossip: Lorem ipsum dolor sit amet, vidit suscipit at mei. Quem denique mea id. 
 blogTitle: 0x4 About Blog
 historyIntro: 'Website history:'
 history:
+  - date: '2026-12-04'
+    content: 'Published the first blog post'
+  - date: '2026-11-30'
+    content: 'Officially launched the site with GitHub Pages automated builds and activity heatmap updates, and cleaned up template content'
   - date: '2026-11-29'
-    content: 'Website refactored using <a href="https://astro.build/" target="_blank">Astro</a> and <a href="https://github.com/srleom/astro-theme-resume" target="_blank">Astro Theme Resume</a>'
-  - date: '2024-07-26'
-    content: 'Website abstracted as a theme and published on <a href="https://github.com/cworld1/astro-theme-pure"target="_blank">Github</a>'
-  - date: '2026-11-29'
-    content: 'Began writing website docs'
+    content: 'Started building the personal site with editable About content, a handwritten signature, activity heatmaps, and refreshed site pages'
 blogIntro: 'The smooth operation and personalized customization of website also rely on the resources and technical support provided by the following excellent projects/service providers:'
 services:
   - label: Domain
