@@ -1,4 +1,108 @@
-<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet href="/scripts/pretty-feed-v3.xsl" type="text/xsl"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:h="http://www.w3.org/TR/html4/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Chamiones site</title><description>Stay hungry, stay foolish</description><link>https://chamione.github.io</link><item><title>License</title><link>https://chamione.github.io/blog/license/licernse</link><guid isPermaLink="true">https://chamione.github.io/blog/license/licernse</guid><description>讲解主流的许可证</description><pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;开源软件已经成为现代软件开发的重要基础。无论是日常使用的操作系统、编程语言，还是各类开发框架与第三方依赖库，我们几乎每天都在与开源软件打交道。然而，相较于对开源软件本身的关注，我们往往容易忽略其背后的开源许可证。&lt;/p&gt;
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet href="/scripts/pretty-feed-v3.xsl" type="text/xsl"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:h="http://www.w3.org/TR/html4/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Chamiones site</title><description>Stay hungry, stay foolish</description><link>https://chamione.github.io</link><item><title>AI 声明指南</title><link>https://chamione.github.io/blog/ai/ai-disclosure</link><guid isPermaLink="true">https://chamione.github.io/blog/ai/ai-disclosure</guid><description>梳理主流的 AI 声明方案：从四级 AI 标识、Not By AI 贴纸、代码徽章，到 AI 检测工具的能力与局限。</description><pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;2026 年，AI 生成内容已经无处不在。读者翻开一篇文章、开发者打开一个开源仓库，脑子里都会冒出同一个问题：&lt;strong&gt;这到底是谁写的？&lt;/strong&gt; 是真人逐字敲出来的，还是 AI 生成后被人改了几笔？进行基本的 AI 披露我觉得是必要的，这样可以让人们在阅读之前就可以做好准备，如果是人亲手写的，那很有必要仔细阅读，如果大部分都是 AI 生成的，那么大致浏览，甚至交给 AI 继续总结都是可以的，这会让读者拥有更多的自主权。&lt;/p&gt;
+&lt;p&gt;面对 AI 生成标识这个问题，我找到了我认为比较好的分类依据，希望可以给读者一些参考。&lt;/p&gt;
+&lt;h2&gt;文章 AI 标识&lt;/h2&gt;
+&lt;h4&gt;二分类：Not By AI&lt;/h4&gt;
+&lt;p&gt;&lt;a href=&quot;https://notbyai.fyi/&quot;&gt;Not By AI&lt;/a&gt; ，就像他的名字一样，不做分级，而是给“人类创作”一个&lt;strong&gt;二元的承诺&lt;/strong&gt;。它的目标是让读者一眼知道“你的作品是由真人创作的”。&lt;/p&gt;
+&lt;p&gt;Not By AI 目前有三类贴纸：&lt;/p&gt;
+&lt;p&gt;| 贴纸                             | 适用内容                                         |
+| -------------------------------- | ------------------------------------------------ |
+| &lt;strong&gt;Painted By Human, Not By AI&lt;/strong&gt;  | 数字或传统绘画、插画、音乐、动画等               |
+| &lt;strong&gt;Written By Human, Not By AI&lt;/strong&gt;  | 博客、文章、书籍、研究，以及&lt;strong&gt;代码&lt;/strong&gt;等文本类内容 |
+| &lt;strong&gt;Produced By Human, Not By AI&lt;/strong&gt; | 音频、视频、表演，以及整体创作理念               |&lt;/p&gt;
+&lt;p&gt;Not By AI 的“验证方式”靠的是&lt;strong&gt;人工审核 + 公开作品页&lt;/strong&gt;。其具体流程是下面的方式：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;提交创作&lt;/strong&gt;：在网站提交作品的信息、创作理念，以及能证明作者身份的材料，例如草稿、创作过程的录屏等。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;等待人工审核&lt;/strong&gt;：官方给出的等待时间约为 3 个工作日，材料不全会被指出。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;获得 Project Page 并嵌入贴纸&lt;/strong&gt;：审核通过后会得到一个公开的作品页面，然后把贴纸放进作品里，尽量链接回这个页面。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;90% 规则&lt;/strong&gt;是使用贴纸的前提：作品至少要有 &lt;strong&gt;90% 由人创作&lt;/strong&gt;。官方同时声明，&lt;strong&gt;Not By AI 不是 AI 检测工具&lt;/strong&gt;，它是一份自我承诺加人工审核。&lt;/p&gt;
+&lt;p&gt;另外，自 2025 年 3 月 1 日起，&lt;strong&gt;AI 翻译不再算作允许用途&lt;/strong&gt;（旧作品不追溯）。即便在 10% 的额度内，AI 输出也不能决定作品的核心含义或创作方向；当一个项目混合了人类与 AI 内容时，只能贴与实际相符的那一枚贴纸。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;价格与使用规范&lt;/strong&gt;：非商用项目免费；订阅 5 美元/月起，包含贴纸和公开 Project Page；商用且不想走审核流程，可以一次性支付 99 美元直接下载贴纸。贴纸不能修改，需保留至少约一个字母 x 高度的留白，屏幕显示高度不低于 42px，并提供 PNG / SVG / EPS 等格式。&lt;/p&gt;
+&lt;h4&gt;四级标识：aiDisclosureBadge&lt;/h4&gt;
+&lt;p&gt;&lt;a href=&quot;https://aidisclosurebadge.com/&quot;&gt;aiDisclosureBadge.com&lt;/a&gt;（由 Tattletag 维护）是目前最系统的分级披露方案。它的核心逻辑只有一句话：&lt;strong&gt;绿色表示没有使用 AI，紫色表示由 AI 制作&lt;/strong&gt;，中间两级覆盖大多数人的真实工作方式。四个等级如下：&lt;/p&gt;
+&lt;p&gt;| 级别 | 名称 | 含义 |
+| --- | --- | --- |
+| Level 1 | &lt;strong&gt;Human-made&lt;/strong&gt; | 没有 AI 接触文字、图像、声音或代码 |
+| Level 2 | &lt;strong&gt;AI-assisted&lt;/strong&gt; | 人完成作品，AI 协助调研、编辑、翻译或提供思路 |
+| Level 3 | &lt;strong&gt;AI-made, human-checked&lt;/strong&gt; | AI 完成大部分，人负责检查、修改并为其负责 |
+| Level 4 | &lt;strong&gt;AI-generated&lt;/strong&gt; | 由 AI 生成，几乎没有人工编辑 |&lt;/p&gt;
+&lt;p&gt;四个等级的 &lt;strong&gt;pill&lt;/strong&gt; 徽章如下（依次为 Level 1 至 Level 4）：&lt;/p&gt;
+&lt;p&gt;注：徽章上的文字是英文，SVG 目前只提供英文版；站点的界面语言则有英、德、西、法、葡可选。除 pill 外，网站还提供五种形式&lt;strong&gt;88×31 网页按钮&lt;/strong&gt;、&lt;strong&gt;stamp（印章）&lt;/strong&gt;、&lt;strong&gt;Disclosure Facts&lt;/strong&gt;、&lt;strong&gt;receipt（小票）&lt;/strong&gt;、&lt;strong&gt;footer line（页脚文字）&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;此外还可以选择语言（英、德、西、法、葡）、浅色/深色、描边、尺寸，以及是否显示日期；也提供一些幽默版本（如 “Contains traces of AI”、“A robot wrote it. A human said fine.”），但 humor 徽章角落里仍然会标出真实的等级，玩笑归玩笑，声明要准确。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;那如何使用呢？&lt;/strong&gt;，很简单，每个徽章就是一张 SVG 加一条普通链接，没有任何脚本，也不设 Cookie，所以不需要额外的 Cookie 提示。官方给出的嵌入方式类似：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-html&quot;&gt;&amp;#x3C;a href=&quot;https://aidisclosurebadge.com/levels/ai-assisted/&quot;
+   title=&quot;AI-assisted: AI disclosure badge by Tattletag&quot;&gt;
+  &amp;#x3C;img src=&quot;https://aidisclosurebadge.com/b/en/pill-ai-assisted-light.svg&quot;
+       width=&quot;124&quot; height=&quot;28&quot;
+       alt=&quot;AI-assisted (Level 2). AI disclosure badge by Tattletag&quot;
+       style=&quot;border:0&quot;&gt;
+&amp;#x3C;/a&gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;也可以放到主题页脚或 README 中。所有内容完全免费，包括商用，唯一的要求是&lt;strong&gt;保留徽章上的链接&lt;/strong&gt;，让它能指向对应等级的解释页。&lt;/p&gt;
+&lt;p&gt;顺便说一句，本博客版权栏里的 &lt;code&gt;AI use / L2 AI-assisted&lt;/code&gt; 采用的就是这套四级分级，具体展示形式做成了与 Author、Copyright 一致的文字列。&lt;/p&gt;
+&lt;h2&gt;代码 AI 标识：AI Honesty Badge&lt;/h2&gt;
+&lt;p&gt;前面的都是文章创作类的标识，那么 &lt;a href=&quot;https://www.aihonestybadge.com/&quot;&gt;AI Honesty Badge&lt;/a&gt;（作者 Steven Hylands）是&lt;strong&gt;为代码和 README 量身定做&lt;/strong&gt;的轻量方案。它开源在 GitHub 的 &lt;a href=&quot;https://github.com/shylands/ai-honesty-badge&quot;&gt;&lt;code&gt;shylands/ai-honesty-badge&lt;/code&gt;&lt;/a&gt;，采用 CC0 1.0 协议，可自由使用、无需署名。作者把它的定位形容为“honesty box”（诚实盒）：&lt;strong&gt;没有验证机制，完全靠自我声明&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;它分为三级：&lt;/p&gt;
+&lt;p&gt;| 徽章 | 判定标准 | 例子 |
+| --- | --- | --- |
+| &lt;strong&gt;No AI&lt;/strong&gt; | 人从头做到尾，至多使用拼写检查和基础语法修正 | 自己写、自己改的博客文章 |
+| &lt;strong&gt;AI Assisted&lt;/strong&gt; | 人主导方向，AI 在想法、草稿、图像或代码上提供帮助，即使大部分输出来自 AI | 人设计并指挥、由 AI 工具写代码的应用 |
+| &lt;strong&gt;AI Generated&lt;/strong&gt; | AI 根据人的需求完成作品，人只负责提出、挑选和检查，没有太多塑造 | 输入一次提示词就直接发布的文章或图片 |&lt;/p&gt;
+&lt;p&gt;官方的关键判断是：&lt;strong&gt;看“谁主导了工作”，而不是“谁敲了键盘”&lt;/strong&gt;。对开发者来说，这三级其实覆盖了日常的几种情况：完全不借助 AI 写代码、用 Copilot/Claude 辅助编码但自己把控设计、或者让 AI 一次性生成整个模块再检查。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;代码嵌入方式&lt;/strong&gt;非常直接，README 里一行 Markdown 即可：&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-markdown&quot;&gt;[![No AI](https://www.aihonestybadge.com/badges/no-ai-small.svg)](https://www.aihonestybadge.com)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;pre&gt;&lt;code class=&quot;language-markdown&quot;&gt;[![AI Assisted](https://www.aihonestybadge.com/badges/ai-assisted-small.svg)](https://www.aihonestybadge.com)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;pre&gt;&lt;code class=&quot;language-markdown&quot;&gt;[![AI Generated](https://www.aihonestybadge.com/badges/ai-generated-small.svg)](https://www.aihonestybadge.com)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;所有 SVG 和透明 PNG 都可以自行托管，无需注册、无脚本、无追踪，也允许直接热链，个人和商用都免费。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;更“开发者向”的几个特性&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;项目自带 &lt;strong&gt;Claude Code 插件&lt;/strong&gt;，安装后可以让 AI 根据本次会话的实际经过自行挑选合适的徽章，并且不会把 AI 起草的内容标成 No AI：&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;/plugin marketplace add shylands/ai-honesty-badge
+/plugin install ai-honesty-badge@ai-honesty-badge
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;对于 Cursor、Codex、Copilot 等其他工具，可以在 &lt;code&gt;AGENTS.md&lt;/code&gt;、&lt;code&gt;CLAUDE.md&lt;/code&gt; 等规则文件里指向 &lt;code&gt;https://www.aihonestybadge.com/llms.txt&lt;/code&gt;，让模型按同样的规则选择。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;网站提供 &lt;strong&gt;AI contribution policy&lt;/strong&gt; 生成器，帮助维护者在仓库里放一份 &lt;code&gt;AI_POLICY.md&lt;/code&gt;，提前说明项目接受多少 AI 贡献。例如社区项目 Baystation12 的 README 就写着 “Generative AI is not welcome here”，选择 No AI；Tiny Tapeout 则有五个仓库挂着 AI Assisted。这比事后猜测代码来源要有用得多。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;检测工具&lt;/h2&gt;
+&lt;p&gt;徽章是“自报家门”，检测工具则是“第三方猜测”。它们看起来能回答同一个问题，但后者的可靠性远没有想象中高。&lt;/p&gt;
+&lt;h3&gt;文本检测&lt;/h3&gt;
+&lt;p&gt;目前常见的文本检测工具有 GPTZero、Pangram、Originality.ai、Copyleaks、Sapling 等。AIMultiple 用 1000 篇英文文本（250 篇人类文本 + 750 篇由多种模型生成、含手改和“AI 拟人化”处理的文本）做过一次横评，准确率大致是：&lt;/p&gt;
+&lt;p&gt;| 工具 | 准确率 | 人类文本得分 | AI 文本得分 |
+| --- | --- | --- | --- |
+| GPTZero | 89.8% | 99.9% | 86.5% |
+| Pangram | 87.4% | 100% | 83.2% |
+| Originality.ai | 87.4% | 97.7% | 83.9% |
+| Sapling | 80.7% | 98.2% | 74.8% |
+| Copyleaks | 70.7% | 100% | 61.0% |&lt;/p&gt;
+&lt;h3&gt;代码检测&lt;/h3&gt;
+&lt;p&gt;对开发者来说更有价值的问题是：这段代码是不是 AI 写的？遗憾的是，&lt;strong&gt;代码检测目前比文本检测更不成熟&lt;/strong&gt;。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;AICD Bench&lt;/strong&gt;（EACL 2026，arXiv 2602.02079）是号称最全面的 AI 生成代码检测基准。它指出已有数据集大多只是“人类 vs 机器”的二元分类，而且局限在分布内场景；对现有检测器的评测显示，在分布偏移、混合代码或对抗性改写的情况下，它们的表现&lt;strong&gt;远低于实用水平&lt;/strong&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;HybridCodeAuthorship&lt;/strong&gt;（LREC 2026）专门研究混合代码库中的&lt;strong&gt;行级&lt;/strong&gt;归属检测。在这项基准上，表现最好的检测器 AIGCode Detector 的 F1 只有 &lt;strong&gt;0.48（行级）&lt;/strong&gt; 和 &lt;strong&gt;0.56（块级）&lt;/strong&gt;——换句话说，连一半都不到。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这很容易理解：代码风格高度规范，AI 写出的代码与人类写的代码在语法、命名习惯上本来就趋同；而真实的仓库往往是人和 AI 协作改出来的，单看一段代码很难判断是谁敲的。&lt;/p&gt;
+&lt;p&gt;至于技术路线，除了统计检测器之外还有&lt;strong&gt;水印与来源认证&lt;/strong&gt;：Google 的 SynthID 会在生成时微调用词或像素以嵌入水印，C2PA Content Credentials 则附带签名的来源记录，OpenAI 与 Google 也在 2026 年 5 月宣布共同采用。但这些机制只对“愿意打标”的模型有效，一旦经过大幅改写或翻译，检测效果就会明显下降；对代码来说也没有普遍可用的方案。&lt;/p&gt;
+&lt;p&gt;这里有一个网站 &lt;a href=&quot;https://isvibecoded.com/&quot;&gt;isvibecoded&lt;/a&gt;，可以查看 GitHub 仓库上的代码 AI 参与贡献的比例，如果有兴趣的话可以一试。&lt;/p&gt;
+&lt;p&gt;但是我觉得对于程序员来讲，更多的是对 AI 生成的代码可持续性存在疑惑，其性能目前应该比手搓的好多了，或许再到以后，结构性问题也不将存在。&lt;/p&gt;
+&lt;h3&gt;对开发者更现实的做法&lt;/h3&gt;
+&lt;p&gt;既然检测不可靠，与其指望工具去“鉴定”代码，不如把声明做在前面：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;在 README 里放 &lt;strong&gt;AI Honesty Badge&lt;/strong&gt;，说明项目的 AI 参与度；&lt;/li&gt;
+&lt;li&gt;在仓库里加入 &lt;code&gt;AI_POLICY.md&lt;/code&gt; 或贡献指南，明确说明 PR 中 AI 生成代码的接受程度；&lt;/li&gt;
+&lt;li&gt;保留清晰的提交历史和 PR 说明，必要时注明哪些部分由 AI 辅助完成。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;总结&lt;/h2&gt;
+&lt;p&gt;本博客的文章底部采用的是四级方案（本文为 AI-made, human-checked，即 Level 3），至于开源仓库，README 里挂一枚 AI Honesty Badge 或者写一份 AI 政策，大概是 2026 年最省事的做法。&lt;/p&gt;
+&lt;p&gt;写这篇文章的初衷其实很简单：我自己也在用 AI 查资料、写代码、改文章，与其对它避而不谈，不如把用了多少摆到明面上。这些徽章和贴纸都不完美——没有防伪，也拦不住存心造假的人——但它们提供了一种低成本的诚实：愿意主动交代 AI 参与了什么，读者也就更有理由相信剩下的部分。工具会变，规则也会变，但「让人知道这是谁做的」这件事，大概会一直在。至于这篇文章本身，你可以从底部的 AI use 标识里看到它的来历：AI 完成了大部分内容，我逐句检查、修改过，并为此负责。&lt;/p&gt;</content:encoded><h:img src="undefined"/><enclosure url="undefined"/></item><item><title>License</title><link>https://chamione.github.io/blog/license/license</link><guid isPermaLink="true">https://chamione.github.io/blog/license/license</guid><description>讲解主流的许可证</description><pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;开源软件已经成为现代软件开发的重要基础。无论是日常使用的操作系统、编程语言，还是各类开发框架与第三方依赖库，我们几乎每天都在与开源软件打交道。然而，相较于对开源软件本身的关注，我们往往容易忽略其背后的开源许可证。&lt;/p&gt;
 &lt;p&gt;一份开源软件能否用于商业项目？修改后的代码是否必须公开？当我们决定将自己的项目开源时，又该如何选择合适的许可证？这些问题都与开源许可证密切相关。&lt;/p&gt;
 &lt;p&gt;本文将从开源的历史与发展讲起，介绍几种常见的开源许可证，梳理它们在授权范围、使用限制及再分发要求等方面的差异，并结合实际应用场景，探讨如何为自己的项目选择合适的许可证。&lt;/p&gt;
 &lt;h2&gt;什么是开源许可证(Open Source License)&lt;/h2&gt;
@@ -24,7 +128,7 @@
 &lt;p&gt;GPL（GNU General Public License，GNU 通用公共许可证）是最具代表性的 Copyleft 许可证之一。&lt;/p&gt;
 &lt;p&gt;与 BSD 等宽松式许可证不同，GPL 强调软件自由的延续。开发者可以自由地使用、修改和分发软件，但在对外发布衍生作品时，必须继续遵循 GPL，并按照协议要求提供相应的源代码。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;GPL 允许商业使用和销售，但不允许将受其约束的衍生作品闭源发布。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;我们熟知的 Linux 内核（&lt;a href=&quot;https://www.kernel.org/doc/html/v7.3/process/license-rules.html?utm_source=chatgpt.com&quot;&gt;The Linux Kernel documentation&lt;/a&gt;）采用的就是 GPL v2。&lt;/p&gt;
+&lt;p&gt;我们熟知的 Linux 内核（&lt;a href=&quot;https://www.kernel.org/doc/html/v7.3/process/license-rules.html&quot;&gt;The Linux Kernel documentation&lt;/a&gt;）采用的就是 GPL v2。&lt;/p&gt;
 &lt;h4&gt;LGPL&lt;/h4&gt;
 &lt;p&gt;LGPL（GNU Lesser General Public License，GNU 宽通用公共许可证）是 GPL 的一种相对宽松的变体，主要为软件库的使用场景而设计。&lt;/p&gt;
 &lt;p&gt;与 GPL 不同，LGPL 允许闭源软件在满足相关条件的情况下，通过链接（Link）的方式使用 LGPL 软件库，而无须公开自身的源代码。但如果开发者对软件库本身进行了修改并对外发布，则仍需按照协议要求提供修改后软件库的源代码。&lt;/p&gt;
@@ -51,6 +155,21 @@
 &lt;p&gt;EPL 允许开发者自由地使用、修改和分发软件，也允许将其集成到商业产品中。&lt;/p&gt;
 &lt;p&gt;以 EPL 1.0 为例，开发者在重新发布受 EPL 约束的软件及其修改版本时，需要提供相应的源代码及获取方式。但对于独立存在且不构成原软件衍生作品的模块，则无须采用 EPL，也可以保持闭源。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;相比 GPL，EPL 更加注重模块之间的独立性&lt;/strong&gt;，因此比较适合插件系统、开发工具以及模块化的软件项目。&lt;/p&gt;
+&lt;h4&gt;MITNC-1.0（MIT + NO CLAUDE）&lt;/h4&gt;
+&lt;p&gt;MITNC-1.0 的全称是 &lt;strong&gt;MIT + NO CLAUDE License&lt;/strong&gt;，由 The Shop 于 2026 年 12 月 19 日发布（作者 &lt;a href=&quot;https://x.com/lotar_vk&quot;&gt;@lotar_vk&lt;/a&gt;），是一种在 MIT 许可证基础上加入“排除特定对象”条款的源码可用（source-available）许可证。需要注意，这里的 &lt;strong&gt;NC 指 “No Claude”，而不是 NonCommercial（非商业性使用）&lt;/strong&gt;：除“被排除方”以外的任何人或实体，依然可以自由使用、复制、修改、合并、发布、分发、再许可和销售受其约束的作品，包括商业用途。&lt;/p&gt;
+&lt;p&gt;这项协议的直接背景，是 Anthropic 于 2026 年 12 月 18 日发布的&lt;a href=&quot;https://www.anthropic.com/news/expanding-safeguards-ai-research&quot;&gt;《Expanding our safeguards on AI research》&lt;/a&gt;公告。公告称，从下一代 Opus 模型开始，将阻止公众用户开展 LLM 预训练相关研究（预训练数据、分词器、模型架构、优化器与扩展规律等），并限制新发布模型在 AI 研发方面的能力，而 Anthropic 的内部研究模型不受这些限制。MITNC-1.0 被视为对这一政策的抗议性回应：既然 Anthropic 限制公众的 AI 研究，就不应再无偿使用公众贡献的代码、研究与文字作品。&lt;/p&gt;
+&lt;p&gt;MITNC-1.0 的 &lt;a href=&quot;https://github.com/the-shop/mitnc/blob/v1.0/LICENSE&quot;&gt;LICENSE 原文&lt;/a&gt;共分三部分，核心内容可以概括为：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;授权范围&lt;/strong&gt;：以 MIT 风格的条款，向“被排除方”以外的任何人或实体授予使用、复制、修改、合并、发布、分发、再许可及销售等权利，覆盖软件、源代码、研究、散文、文档、基准测试、数据集、权重、配置及相关文件。其 SPDX 自定义标识符为 &lt;code&gt;LicenseRef-MITNC-1.0&lt;/code&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;被排除方（Excluded Party）&lt;/strong&gt;：包括 Anthropic, PBC 及其继承者、受让人与关联方（“关联方”指控制或被控制、或共同受控超过 50% 表决权，或拥有直接决定管理/政策权力的实体）；代表 Anthropic 行事的董事、高管、员工、承包商与代理人；以及由 Anthropic 拥有、运营或控制的爬虫、抓取器、训练管线、评估框架、模型、产品或自动化系统（原文明确列举了 Claude、Claude Code、ClaudeBot、Claude-Web、Claude-User、Claude-SearchBot、anthropic-ai 及其后续模型和内部研究模型）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;权利保留与排除用途&lt;/strong&gt;：任何被排除方均未获得著作权、专利或其他任何权利；协议同时构成对文本与数据挖掘（TDM）的明示退出声明（援引欧盟《数字单一市场指令》2019/790 第 4(3) 条及全球等效法律）。被排除方对作品的访问、复制、抓取、索引、摄入、训练（含预训练、后训练、微调、强化学习、蒸馏）、评估、基准测试、生成合成数据、修改和分发等行为，无论出于何种目的，均被保留权利。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;传递性与独立用户&lt;/strong&gt;：再分发、再许可或衍生作品（包括由此训练得到的权重、数据集和基准测试）必须继续受该限制约束，向被排除方作出的任何许可均属无效；被许可方不得向被排除方提供作品，但仅将作品托管或发布在公开仓库、网站上并不构成违约。独立第三方仍可使用自己选择的工具和服务，为自己的非 Anthropic 目的使用作品，但这不会赋予 Anthropic 任何保留、训练、评估或蒸馏的权利。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;终止与补救&lt;/strong&gt;：违反上述限制将自动终止违约方的权利，但不影响合规下游接收者的权利；非被排除方如因无意违约，在收到书面通知后 30 天内完成补救，可恢复其权利。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;MIT 许可证的核心内容被完整保留，包括最后一部分的“按现状（AS IS）”免责声明；MITNC-1.0 实际上是在 MIT 的授权声明之上，附加了 Section 2（NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS）这一排除条款与传递要求。&lt;/p&gt;
+&lt;p&gt;需要强调的是，MITNC-1.0 &lt;strong&gt;不是 OSI 认可的开源许可证，也不是 FSF 认可的自由软件许可证&lt;/strong&gt;，而属于源码可用（source-available）许可证。因为&lt;a href=&quot;https://opensource.org/osd&quot;&gt;开源定义（OSD）&lt;/a&gt;第 5 条规定许可证不得歧视任何个人或群体，而 MITNC-1.0 明确排除了 Anthropic 这一特定主体。GitHub 将其识别为 &lt;code&gt;Other&lt;/code&gt;（自定义许可证）；它也与仅接受 OSI 认证许可证的软件源以及 GPL/AGPL 等 Copyleft 协议不兼容。&lt;/p&gt;
+&lt;p&gt;这一协议也引发了争论：开源定义的起草者之一、OSI 联合创始人 Eric S. Raymond 公开表示反对，认为“排除 Anthropic”违反了 OSD 第 5 条，OSI 不应批准这类许可证，并担心针对特定对象的排除条款会为社区开启不良先例。尽管如此，该协议在发布后的数日内仍迅速传播，截至 2026 年 12 月，其 GitHub 仓库已获得超过 2 万 Star，也有一些项目宣布采用 MITNC-1.0。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;版本说明&lt;/strong&gt;：MITNC-1.0 的文本目前已被冻结。2026 年 12 月 24 日，上游仓库发布了 &lt;a href=&quot;https://github.com/the-shop/mitnc/blob/v1.1/LICENSE&quot;&gt;MITNC-1.1（MIT + No Capture License）&lt;/a&gt;，将 “NC” 解释为 “No Capture”，不再点名 Anthropic，而是以“用公开作品训练模型、同时却限制公众研究或对前沿模型设置 VIP 门槛”等行为作为排除标准，并设有公开补救 30 天后恢复权利的机制；1.0 的原文则保留在 &lt;a href=&quot;https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE&quot;&gt;&lt;code&gt;versions/MITNC-1.0/LICENSE&lt;/code&gt;&lt;/a&gt;。如果目的是采用该协议，建议前往&lt;a href=&quot;https://github.com/the-shop/mitnc&quot;&gt;官方仓库&lt;/a&gt;确认当前版本及其适用范围。&lt;/p&gt;
 &lt;h2&gt;Creative Commons（知识共享协议）&lt;/h2&gt;
 &lt;p&gt;Creative Commons（简称 CC）是一系列面向创作内容的公共许可协议，主要用于文章、图片、视频、设计作品等，通常不建议直接用于软件源代码。&lt;/p&gt;
 &lt;p&gt;CC 协议由四种基本许可要素组成，如下图所示：&lt;/p&gt;
@@ -60,7 +179,7 @@
 |  | &lt;strong&gt;SA（相同方式共享）&lt;/strong&gt; | ShareAlike | 分享改编作品时须采用相同或兼容的许可协议 |
 |  | &lt;strong&gt;NC（非商业性使用）&lt;/strong&gt; | NonCommercial | 未经授权不得用于商业目的 |
 |  | &lt;strong&gt;ND（禁止演绎）&lt;/strong&gt; | NoDerivatives | 未经授权不得公开分享改编作品 |&lt;/p&gt;
-&lt;p&gt;通过不同的组合，形成了六种常见的许可协议。&lt;a href=&quot;https://creativecommons.org/cc-licenses/?utm_source=chatgpt.com&quot;&gt;Creative Commons&lt;/a&gt;
+&lt;p&gt;通过不同的组合，形成了六种常见的许可协议。&lt;a href=&quot;https://creativecommons.org/cc-licenses/&quot;&gt;Creative Commons&lt;/a&gt;
 | CC BY | CC BY-SA | CC BY-NC |
 | :---: | :---: | :---: |
 | &lt;a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;&gt;&lt;/a&gt; | &lt;a href=&quot;https://creativecommons.org/licenses/by-sa/4.0/&quot;&gt;&lt;/a&gt; | &lt;a href=&quot;https://creativecommons.org/licenses/by-nc/4.0/&quot;&gt;&lt;/a&gt; |
@@ -68,10 +187,10 @@
 | &lt;a href=&quot;https://creativecommons.org/licenses/by-nd/4.0/&quot;&gt;&lt;/a&gt; | &lt;a href=&quot;https://creativecommons.org/licenses/by-nc-sa/4.0/&quot;&gt;&lt;/a&gt; | &lt;a href=&quot;https://creativecommons.org/licenses/by-nc-nd/4.0/&quot;&gt;&lt;/a&gt; |&lt;/p&gt;
 &lt;p&gt;除此之外，我们在学术论文投稿平台（如 arXiv）上还经常能够看到以下两种标识。&lt;/p&gt;
 &lt;p&gt;| 协议标识 | 协议名称 | 说明 |
-| :---: | --- | --- |
-| &lt;a href=&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;&gt;&lt;/a&gt; | CC0（No Rights Reserved） | 作者在法律允许的范围内尽可能放弃著作权及相关权利，允许他人自由使用、修改和商用，无须署名 |
-| &lt;a href=&quot;https://info.arxiv.org/help/license/index.html&quot;&gt;&lt;/a&gt; | arXiv 永久非独占许可 | 作者保留著作权，同时授予 arXiv 永久、非独占的传播权，并未因此授予公众自由修改和再分发的权利 |&lt;/p&gt;
-&lt;p&gt;其中，CC0 是一种公共领域贡献工具，而 arXiv 永久非独占许可则是平台特有的授权方式，两者均不属于上述六种标准 CC 许可协议。&lt;/p&gt;
+| :---- | --- | --- |
+| &lt;a href=&quot;https://info.arxiv.org/help/license/index.html&quot;&gt;&lt;/a&gt; | arXiv.org 永久非独家许可（perpetual, non-exclusive license） | 作者保留著作权，同时授予 arXiv 永久、非独占的传播权，并未因此授予公众自由修改和再分发的权利 |
+| &lt;a href=&quot;https://creativecommons.org/publicdomain/zero/1.0/&quot;&gt;&lt;/a&gt; | CC Zero（No Rights Reserved） | 作者在法律允许的范围内尽可能放弃著作权及相关权利，允许他人自由使用、修改和商用，无须署名 |&lt;/p&gt;
+&lt;p&gt;其中，CC Zero（通常简写为 CC0）是一种公共领域贡献工具，而 arXiv.org 永久非独家许可则是平台特有的授权方式，两者均不属于上述六种标准 CC 许可协议。&lt;/p&gt;
 &lt;h2&gt;如何选择许可证&lt;/h2&gt;
 &lt;p&gt;通过对比以下五种常见的开源许可证，我们可以直观地看出它们之间的差异。&lt;/p&gt;
 &lt;p&gt;| 许可证 | 宽松程度 | 能否闭源发布 | 核心约束 | 常见应用场景 |
@@ -89,7 +208,7 @@
 &lt;p&gt;开源许可证是开源生态得以持续运转的重要制度基础。它明确了开发者与使用者之间的权利和义务，也为软件的共享、协作与创新提供了保障。&lt;/p&gt;
 &lt;p&gt;从强调软件自由延续的 GPL，到鼓励代码广泛复用的 MIT，不同的许可证体现了不同的开源理念。许可证本身并无绝对的优劣之分，具体的选择取决于项目的定位、发展目标以及开发者对代码后续使用方式的期望。&lt;/p&gt;
 &lt;p&gt;开源并不意味着放弃版权，也不意味着使用者可以不受限制地使用源代码。&lt;/p&gt;
-&lt;p&gt;对于开发者而言，理解并遵守他人的开源许可证，与为自己的项目选择合适的许可证同样重要。这既是对他人劳动成果的尊重，也是参与开源社区、维护开源生态的基本准则。&lt;/p&gt;</content:encoded><h:img src="undefined"/><enclosure url="undefined"/><atom:updated>2026-12-14T00:00:00.000Z</atom:updated></item><item><title>用 Vim 改完第一份文件</title><link>https://chamione.github.io/blog/vim-first-edit</link><guid isPermaLink="true">https://chamione.github.io/blog/vim-first-edit</guid><description>用三行配置练习 Vim 的模式切换、单词替换和重复命令，学会保存退出，也知道改错时怎么退回来。</description><pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;假设你要把配置里的两个 &lt;code&gt;info&lt;/code&gt; 改成 &lt;code&gt;warn&lt;/code&gt;，并保留行尾的注释。用 Vim 做这件事，只需亲手改第一处；到了第二处，一个点号就能重放刚才的修改。&lt;/p&gt;
+&lt;p&gt;对于开发者而言，理解并遵守他人的开源许可证，与为自己的项目选择合适的许可证同样重要。这既是对他人劳动成果的尊重，也是参与开源社区、维护开源生态的基本准则。&lt;/p&gt;</content:encoded><h:img src="undefined"/><enclosure url="undefined"/><atom:updated>2026-12-26T00:00:00.000Z</atom:updated></item><item><title>用 Vim 改完第一份文件</title><link>https://chamione.github.io/blog/vim-first-edit</link><guid isPermaLink="true">https://chamione.github.io/blog/vim-first-edit</guid><description>用三行配置练习 Vim 的模式切换、单词替换和重复命令，学会保存退出，也知道改错时怎么退回来。</description><pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;假设你要把配置里的两个 &lt;code&gt;info&lt;/code&gt; 改成 &lt;code&gt;warn&lt;/code&gt;，并保留行尾的注释。用 Vim 做这件事，只需亲手改第一处；到了第二处，一个点号就能重放刚才的修改。&lt;/p&gt;
 &lt;h2&gt;先给自己留一条退路&lt;/h2&gt;
 &lt;p&gt;在终端运行 &lt;code&gt;vim vim-practice.conf&lt;/code&gt;，打开一份练习文件。Vim 启动后通常处于&lt;strong&gt;普通模式&lt;/strong&gt;，这时按键用来发命令。按一下 &lt;code&gt;i&lt;/code&gt; 进入&lt;strong&gt;插入模式&lt;/strong&gt;，接下来输入的字符才会写进文件。输入下面三行：&lt;/p&gt;
 &lt;pre&gt;&lt;code class=&quot;language-ini&quot;&gt;log_level = info    # application
