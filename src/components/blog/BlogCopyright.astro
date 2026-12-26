@@ -7,6 +7,7 @@ import config from 'virtual:config'
 import { cn, getFormattedDate } from 'astro-pure/utils'
 import { QRCode } from 'astro-pure/advanced'
 import { Icon } from 'astro-pure/user'
+import AiUsageBadge from '@/components/blog/AiUsageBadge.astro'
 
 interface Props<T extends CollectionKey> {
   data: InferEntrySchema<T>
@@ -16,6 +17,8 @@ interface Props<T extends CollectionKey> {
 const { data, class: className } = Astro.props
 const { title, publishDate } = data
 const heroImage = 'heroImage' in data ? data.heroImage : undefined
+// Falls back to Level 2 (AI-assisted) when the article does not declare aiLevel.
+const aiLevel = ('aiLevel' in data && data.aiLevel) || 2
 
 const image = typeof heroImage?.src === 'string' ? heroImage?.src : (heroImage?.src?.src ?? '')
 
@@ -38,7 +41,7 @@ const shares = {
     className
   )}
 >
-  <Icon class='absolute end-4 top-4 size-20 opacity-10' name='copyright' />
+  <Icon class='absolute end-4 top-3 size-12 opacity-10' name='copyright' />
 
   {/* title & link */}
   <div class='flex flex-col'>
@@ -47,7 +50,7 @@ const shares = {
   </div>
 
   {/* common info */}
-  <div class='flex flex-row flex-wrap justify-start gap-x-5 gap-y-1 sm:gap-x-8'>
+  <div class='flex flex-row flex-wrap items-start justify-start gap-x-5 gap-y-2 sm:gap-x-8'>
     <div class='flex gap-x-2 sm:flex-col'>
       <span>Author</span>
       <span class='text-sm text-foreground max-sm:place-self-center'>{config.author}</span>
@@ -74,6 +77,7 @@ const shares = {
         CC BY-NC-SA 4.0
       </a>
     </div>
+    <AiUsageBadge level={aiLevel} />
   </div>
 
   {/* functions */}

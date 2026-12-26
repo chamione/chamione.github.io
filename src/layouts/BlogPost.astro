@@ -7,8 +7,10 @@ import 'katex/dist/katex.min.css'
 
 import { MediumZoom } from 'astro-pure/advanced'
 import { ArticleBottom, Hero, TOC } from 'astro-pure/components/pages'
+import { Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/ContentLayout.astro'
 import Copyright from '@/components/blog/BlogCopyright.astro'
+import Reference from '@/components/blog/BlogReference.astro'
 import Signature from '@/components/blog/BlogSignature.astro'
 import config from 'virtual:config'
 
@@ -31,7 +33,9 @@ const {
   heroImage,
   publishDate,
   title,
-  updatedDate
+  updatedDate,
+  updates,
+  references
 } = data
 
 const socialImage = heroImage
@@ -56,6 +60,17 @@ const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-tex
   <Signature />
 
   <Fragment slot='bottom'>
+    {/* Reference */}
+    {!!references?.length && <Reference {references} />}
+    {/* Update timeline */}
+    {
+      !!updates?.length && (
+        <section class='mb-5 sm:mb-6' aria-label='更新记录'>
+          <h3 class='mb-2 text-sm font-medium text-foreground'>更新记录</h3>
+          <Timeline events={updates} />
+        </section>
+      )
+    }
     {/* Copyright */}
     <Copyright {data} />
     {/* Article recommend */}

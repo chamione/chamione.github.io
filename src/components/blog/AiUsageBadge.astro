@@ -1,0 +1,46 @@
+---
+interface Props {
+  level: 1 | 2 | 3 | 4
+  class?: string
+}
+
+const { level, class: className } = Astro.props
+
+// Four-level AI use marking, from human-made to AI-generated.
+const levels = [
+  {
+    level: 1,
+    name: 'Human-made',
+    description: 'No AI touched the words, images, sound or code.'
+  },
+  {
+    level: 2,
+    name: 'AI-assisted',
+    description: 'A person made it. AI helped with research, editing, translation or ideas.'
+  },
+  {
+    level: 3,
+    name: 'AI-made, human-checked',
+    description: 'AI produced most of it. A person checked it, fixed it and stands behind it.'
+  },
+  {
+    level: 4,
+    name: 'AI-generated',
+    description: 'Made by AI with little or no human editing.'
+  }
+] as const
+
+const current = levels.find((item) => item.level === level) ?? levels[0]
+---
+
+<div
+  class:list={['flex gap-x-2 sm:flex-col', className]}
+  data-ai-badge
+  data-ai-level={current.level}
+  title={`Level ${current.level} · ${current.name}：${current.description}`}
+>
+  <span>AI use</span>
+  <span class='text-sm text-foreground max-sm:place-self-center'>
+    L{current.level} {current.name}
+  </span>
+</div>

@@ -22,6 +22,26 @@ const blog = defineCollection({
       publishDate: z.coerce.date(),
       // Optional
       updatedDate: z.coerce.date().optional(),
+      // Article update timeline, shown between the signature and the copyright block
+      updates: z
+        .array(
+          z.object({
+            date: z.string(),
+            content: z.string()
+          })
+        )
+        .optional(),
+      // Reference list, shown after the signature and before the update timeline
+      references: z
+        .array(
+          z.object({
+            title: z.string(),
+            url: z.url()
+          })
+        )
+        .optional(),
+      // AI usage disclosure level: 1 Human-made, 2 AI-assisted, 3 AI-made human-checked, 4 AI-generated
+      aiLevel: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
       heroImage: z
         .object({
           src: image(),
